@@ -53,7 +53,31 @@ Montajchi, 4 kundan beri uxlamagan
 Tiktoker, falokatni jonli efirda ko'rsatgan
 Payvandchi, ko'zoynaksiz ishlaydi
 Maktab zavuchi, hammani qatorga tizadi
-Professional kelishuvchi, garovga olinganlarni almashtirib yuborgan`);
+Professional kelishuvchi, garovga olinganlarni almashtirib yuborgan
+Eskortchi, narxini so'ramang
+Sutenyor, hammangizga ish topib beradi
+Seks-shop sotuvchisi, namunalari yonida
+Mafiya boshlig'i, "oila" haqida ko'p gapiradi
+Qiynoq ustasi, stomatologiya diplomi bilan
+Odam savdogari, sizni ham tarozida tortdi
+Plastik jarroh, o'z yuzida mashq qilgan
+Sobiq prezident, 40 yil o'tirgan
+Terrorchilar bilan ishlaydigan psixolog, ular yig'lab chiqadi
+Jodugar, litsenziyasi bor
+Tuxum donori, professional
+Kanalizatsiya g'avvosi
+Hojatxona nazoratchisi, chekni so'raydi
+Qo'g'irchoq teatri aktyori, qo'li hali ham ichida
+Internet-troll, soatiga 200 ta haqorat
+Baxt murabbiyi, uch marta bankrot
+Odam to'pdan otiladigan sirk artisti
+Yuk tashuvchi, hammani ko'tara oladi, ma'nan yo'q
+Qiz do'st ijaraga beruvchi agentlik direktori
+Qamoqxona nazoratchisi, kalitlarni sog'inadi
+Akula murabbiyi, 7 ta barmog'i qolgan
+Ruhlar bilan gaplashuvchi, ruhlar javob bermaydi
+Biolog, faqat suvaraklarning juftlashishini o'rgangan
+Qorovul, 20 yildan beri uxlaydi`);
 
 // label | yoshi (bo'lmasa tasodifiy, 18 dan katta)
 const GEN=L(`Gey, sobiq eri ham shu xonada bo'lishi mumkin
@@ -99,7 +123,22 @@ Ayol, jodugar, supurgisi garovda
 Ayol, bir o'tirishda 40 ta manti yeydi
 Ayol, hech kimga ishonmaydi, to'g'ri qiladi
 Egizaklar, bitta tanada, bir-birini yomon ko'radi
-Kimligi noma'lum, savol bersangiz yig'laydi`);
+Kimligi noma'lum, savol bersangiz yig'laydi
+Panseksual, qozonga ham mehr bilan qaraydi
+Drag-qirolicha, tojini yechmaydi
+Nobinar odam, navbatda ham ikkala tomonda turadi
+Gumanoid, erotik modeldan harbiyga qayta dasturlangan|ishlab chiqarilganiga 3 yil
+O'zga sayyoralik, ko'payish uchun kelgan|90 yosh
+Suqqub, uyqungizda keladi|900 yosh
+Farishta, ichkilik uchun haydalgan|3000 yosh
+Mumiya, bint tugayapti|4000 yosh
+Kentavr emas, shunchaki juda katta oyoqli
+Yarim odam, yarim suvarak, oilasi tashqarida
+Probirkada o'stirilgan, onasi laboratoriya
+Erkak, macho, o'rgimchakdan qochadi
+Erkak, qaynonasidan qochib yashaydi
+Ayol, sobiq rohiba, endi hammasini sinab ko'ryapti
+Ayol, bir vaqtda 6 kishi bilan yozishadi`);
 
 const SOG=L(`Mutlaqo sog'lom, zerikarli
 Surunkali ich ketish
@@ -140,7 +179,24 @@ Temir immunitet, tushgan ovqatni ham yeydi
 Karaxtlik: og'riqni sezmaydi, uyatni ham
 Rangni ajratmaydi, qizil tugmani ko'k deydi
 Yuragi 3 marta to'xtagan, odatlanib qolgan
-Sochi yo'q, parigi yelimlangan`);
+Sochi yo'q, parigi yelimlangan
+Prostatit, har 10 daqiqada "bir daqiqaga"
+Vagon-vagon terlaydi, devor ham nam
+Hiqichoq, 4 yildan beri
+Ko'z tik, hamma ko'z qisyapti deb o'ylaydi
+Hirsutizm, orqasida ham soch turmagi bor
+Uchinchi ko'zi bor, u yomon ko'radi
+Radiatsiyadan yarqiraydi, chiroq kerak emas
+Oyoq zamburug'i, u bilan gaplashadi
+Qurt tashuvchi, ularga ism qo'ygan
+Ko'ngil aynishi, odam ko'rsa boshlanadi
+Vaqtinchalik ko'rlik, faqat idish yuvish paytida
+Doimiy erektsiya, 11-kun, shifokor kutyapti
+Orgazmdan keyin hushidan ketadi
+Teri tashlaydi, ilonga o'xshab
+Yolg'on gapirsa burni qonaydi
+Bitta jag'i temir, konservani ochadi
+Tishi yo'q, faqat so'radi`);
 
 const HOB=L(`Begonalarning ichki kiyimini yig'ish
 BDSM, arqon bilan ishlashni biladi
@@ -177,7 +233,27 @@ Pishiriq, retseptida "sir" degan masalliq bor
 Quroq tikish, matolari shubhali
 Futbol ko'rish, televizorga baqirib
 Elektronika tuzatish, 2 ta detal ortib qoladi
-Dorivor o'tlar, avval boshqalarda sinaydi`);
+Dorivor o'tlar, avval boshqalarda sinaydi
+Ko'p kishilik "kechalar" tashkil qilish
+Oyoq suratlarini yig'ish va sotish
+Yalang'och bog'dorchilik
+O'liklarni tikib, tulum yasash
+Ruh chaqirish, ular hojatxonada chiqadi
+Tarozida odam tortish, sababini aytmaydi
+O'z siydigi bilan davolanish
+Sobiqlarining ismini tatuirovka qilish, joy qolmadi
+Kattalar uchun multfilm chizish
+Begonalar to'yiga borib osh yeyish
+Suvaraklarni poygaga qo'yish
+Yolg'on guvohlik berish
+Fitnes, faqat ko'zgu oldida
+Eshikni tinglash
+Qilich bilan raqs, xona kichik
+Arqonda yurish, mast holda
+Barmoq bilan ovqatni sinash, sizning likopchangizda
+Hayvonlarni o'z tilida chaqirish, ba'zan kelishadi
+Mashina o'g'irlash, qaytarib qo'yadi
+Tinchlantiruvchi quchoqlash, 40 daqiqadan`);
 
 const YUK=L(`Bir quti prezervativ, 500 dona, muddati kecha tugagan
 Rezina qo'g'irchoq, ismi Gulnora
@@ -222,7 +298,22 @@ Yadro chamadonchasi, paroli 1234
 Bunkerning zaxira kaliti, narxi kelishiladi
 Karaoke kolonka, o'chirib bo'lmaydi
 "Odam go'shtidan 100 taom" kitobi
-Bo'sh chamadon, shoshib sevgilisini unutgan`);
+Bo'sh chamadon, shoshib sevgilisini unutgan
+Shishirma basseyn va 3 litr moy
+Lateks niqob, zanjirli
+Bir quti sirli tabletka, ko'k va qizil
+Kesilgan bosh, muzlatgich sumkada, "do'stim"
+Skelet, kostyum kiydirilgan
+Zaharli ilon, sumkadan chiqib ketgan
+Lazerli epilyator, kuchi haddan ortiq
+40 kg pampers, kattalar uchun
+Hammangizning qarz tilxatlari
+Elektr stul, yig'ma
+Muzlatilgan sperma, kimniki ekani yozilmagan
+Tuya, eshikdan sig'magan yarmi tashqarida
+Kir yuvish mashinasi, ichida kimdir bor
+Diktatorning kundaligi, 18+
+Sun'iy nafas apparati, hozircha pufak shishiradi`);
 
 const FAKT=L(`Odam go'shtini tatib ko'rgan, "tovuqqa o'xshaydi"
 Falokatga aynan o'zi sababchi, tugmani bosgan
@@ -267,7 +358,21 @@ Telefonida hammangiz haqingizda fayl bor
 Har bir janjalda birinchi yig'laydi
 5 tilda so'kina oladi, gaplasha olmaydi
 Zilzilada 3 kishini qutqargan, bittasi sobig'i edi
-Kechasi kimdir bilan gaplashadi, xonada hech kim yo'q`);
+Kechasi kimdir bilan gaplashadi, xonada hech kim yo'q
+Sizlardan birining qaynonasi bilan ishqiy aloqada bo'lgan
+Kasalxonadan yalang'och qochgan, kiyimi hali o'sha yerda
+Bir kunda 3 marta turmush qurgan
+Bunkerga pora berib kirgan, qolganlardan ikki baravar arzon
+Qidiruvda, mukofoti katta
+O'z buyragini yutqazib, qaytarib yutgan
+Do'stini yegan, "u rozi edi"
+Yolg'onchi detektorini yig'latgan
+Butun qishlog'i undan qochib ketgan
+20 yil boshqa odamning ismi bilan yashagan
+Ayiq bilan kurashib, unashtirilgan
+Har oqshom kimligini unutadi va qayta tanishadi
+Kechasi sizlarni sanaydi va xo'rsinadi
+Yopiq jamiyatda "mehmon" emas, "taom" bo'lgan`);
 
 const MAX=L(`Shantaj. Ovozingiz bitta ovoz berishda 2 ta hisoblanadi.
 Teri qalin. Bitta ovoz berishda sizga qarshi ovozlar hisoblanmaydi.
@@ -292,7 +397,34 @@ Haqiqat zardobi. Birov sizning bitta savolingizga rost javob beradi, hayotdan.
 Qulim bo'l. Tanlagan o'yinchingiz keyingi ovozda siz aytgan odamga ovoz beradi.
 Mast. Keyingi muhokamada tanlagan o'yinchingiz faqat baqirib gapiradi.
 Diktatura. 1 daqiqa faqat siz gapirasiz, qolganlar jim.
-Birga o'lamiz. Sizni chiqarishsa, tanlagan o'yinchingiz qarshisiga keyingi ovozda 1 ta ovoz qo'shiladi.`);
+Birga o'lamiz. Sizni chiqarishsa, tanlagan o'yinchingiz qarshisiga keyingi ovozda 1 ta ovoz qo'shiladi.
+Ko'chirish. Bir o'yinchiga berilgan 1 ta ovozni boshqa o'yinchiga o'tkazing.
+Ikkiyuzlama. Bitta ovozingizni e'lon qilingandan keyin o'zgartirasiz.
+Rentgen. Tanlagan o'yinchingiz sog'liq kartasini hoziroq ochadi.
+DNK testi. Tanlagan o'yinchingiz gen kartasini hoziroq ochadi.
+Bojxona. Tanlagan o'yinchingiz yuk kartasini hoziroq ochadi.
+Kompromat. Tanlagan o'yinchingiz fakt kartasini hoziroq ochadi.
+Mehnat daftarchasi. Tanlagan o'yinchingizning kasb kartasini yangisiga almashtiring.
+Fosh qilish. Tanlagan o'yinchingizning ochiq fakt kartasini yangisiga almashtiring.
+Yomon ta'sir. Tanlagan o'yinchingizning ochiq hobbi kartasini yangisiga almashtiring.
+Ommaviy tekshiruv. Hamma hoziroq sog'liq kartasini ochadi.
+Tan olish kechasi. Hamma hoziroq fakt kartasini ochadi.
+Genetik nazorat. Hamma hoziroq gen kartasini ochadi.
+Sevgi uchburchagi. Ikki o'yinchini tanlang: ular bir-biriga ovoz bera olmaydi.
+Garov. Sizni chiqarishsa, bitta bunker jihozini o'zingiz bilan olib ketasiz.
+Oxirgi so'z. Ovozdan oldin 1 daqiqa himoya nutqi, hech kim gapingizni bo'lmaydi.
+Advokat. Tanlagan o'yinchingiz siz uchun 30 soniya himoya nutqi so'zlaydi.
+Qo'shiq. Tanlagan o'yinchingiz o'zini qo'shiq aytib himoya qiladi.
+Kompliment. Hamma navbat bilan sizni bittadan maqtaydi.
+Telefonni ko'rsat. Tanlagan o'yinchingiz oxirgi yuborgan smaylini ko'rsatadi.
+O'n soniya. Tanlagan o'yinchingiz sizning ko'zingizga 10 soniya kulmasdan qaraydi, kulsa 1 ta ovoz oladi.
+Haq to'lang. Sizga qarshi ovoz berganlar bittadan o'tirib-turadi.
+Tarjimon. Bitta muhokamada tanlagan o'yinchingizning gapini siz "tarjima" qilasiz.
+Qarindoshim. Tanlagan o'yinchingiz endi amakivachchangiz, bitta ovozda sizga qarshi bera olmaydi.
+Ochiq ovoz. Keyingi ovoz berishda hamma kimga ovoz berganini aytadi.
+Soqov. Keyingi muhokamada siz faqat imo-ishora qilasiz, lekin 1 ta ovozdan himoyalanasiz.
+Qur'a. Ikki o'yinchini tanlang, tosh-qaychi-qog'ozda yutqazgani 1 ta ovoz oladi.
+Soyabon. Bitta muhokamada sizni hech kim tanqid qila olmaydi.`);
 
 const DECK=[KASB,GEN,SOG,HOB,YUK,FAKT,MAX];
 
@@ -402,3 +534,33 @@ Hamma omon chiqdi. Tarixchilar {A} haykalini qurdi. Tagiga bitta so'z yozishdi: 
 Topilgan yozuvda bitta gap bor edi: "Hammasiga {B} aybdor". Qo'lyozma ham {B}niki ekan.
 Bunkerdan faqat kalamushlar chiqdi. Ular {A}ning kiyimini kiyib olgan va juda yaxshi gapirardi.
 {X} eshikni ochib, ichkariga qaradi, hidladi va qaytib yopdi. "Yaxshiyam meni haydashgan", dedi u.`)]];
+
+// Hikoyaning davomi (DIS tartibida)
+const DAV=[
+"Siz karvon bo'lib qochdingiz: kimdir kelinning tuflisi bilan, kimdir bir laganda osh bilan. Orqada karnay-surnay chalinardi, endi uni o'liklar chalardi. Bunkerni to'yxonaning yerto'lasidan topdingiz. Eshikda qog'oz bor edi: \"Faqat VIP mehmonlar uchun\".",
+"Birinchi kuni odamlar tarmoqdan uzishga urindi, lekin rozetkalar ham ular tomonda edi. Dazmol yo'l to'sdi, blender ishora qildi. Siz faqat mexanik eshigi bor eski bunkerni topdingiz. Ichkarida bitta elektr buyum qolgan edi: chaynik. Hech kim unga e'tibor bermadi.",
+"Sirena chalinganda hamma telefoniga qaradi: \"Bu reklama bo'lsa kerak\". Siz yugurdingiz, chunki itlar yugurayotgan edi. Eski sovet bunkerining eshigi ochiq ekan. Devorda plakat: \"Yadro zarbasida stol tagiga kiring\". Stol bitta edi.",
+"Ko'chalar bo'shab qoldi, derazalar esa terlab ketdi. Protivogaz kiyganlar omon qoldi, lekin ular ham bir-biriga boshqacha qaray boshladi. Bunkerga yetib kelganingizda, eshikdagi qoidani o'qidingiz: \"Orada kamida ikki metr\". Bunkerning eni bir yarim metr.",
+"Kollektorlar xushmuomala edi: avval qo'ng'iroq, keyin SMS, keyin butun shaharni olib ketish. Har bir odamning narxi ko'zida ko'rinadigan bo'ldi. Siz bunkerga yashirindingiz, lekin eshikda allaqachon shtrix-kod bor edi. Demak, bunker ham garovda.",
+"Odamlar avval kuldi, keyin yugurdi. Eng tez yugurganlar hammomxonaga kirdi, bu esa ularning uyi edi. Siz bunkerni tapochka izlari orqali topdingiz. Ichkarida quruq, qorong'i va iliq. Kech tushunib yetdingiz: suvaraklar aynan shunday joyni yoqtiradi.",
+"Sovuq shunday tez keldiki, janjallashayotgan er-xotinlar shu holatda muzlab qoldi. Siz muzlagan taksidan tushib, 300 metrni 6 soatda yurdingiz. Bunker eshigi issiq edi. Ichkaridan sobig'ingizning atiri hidi kelardi. Hech kim bu haqda gapirmadi.",
+"Birinchi hafta tinch o'tdi: o'liklar kommunal qarzini to'ladi. Keyin ular uylarga ko'chib kirdi va tiriklarni \"vaqtincha\" deb atadi. Siz bunkerni qabriston tagidan topdingiz. Bu aqlli fikr edi: egalarining hammasi chiqib ketgan.",
+"Portlash emas, puflash bo'ldi. Tomlar uchdi, qushlar indamay yiqildi. Aybdor topilmadi, chunki hamma bir-biriga qaradi. Siz bunkerga burningizni ushlab kirdingiz va eshikni yopdingiz. Shundan keyin kimdir past ovozda \"kechirasizlar\" dedi.",
+"Birinchi bo'lib suzish hovuzlari taslim bo'ldi. Kitlar qo'shig'i radioda birinchi o'ringa chiqdi, tarjimasi esa qo'rqinchli edi. Siz tog'dagi bunkerga qayiqda yetib keldingiz. Eshik suvdan ikki metr balandda edi. Kecha u uch metr edi.",
+"Odamlar xaritasiz uyini topa olmadi. Yuzlab kishi do'kon oldida \"yuklanyapti\" deb kutib turdi. Siz bunkerga eski qog'oz xarita bilan yetdingiz, uni bittangiz ikki barmog'i bilan kattalashtirmoqchi bo'ldi. Ichkarida yozuv bor edi: \"Parol stol tagida\". Stol tagi bo'm-bo'sh.",
+"Oy avval mahalla g'iybatlarini aytdi, keyin davlat sirlarini. Ikkinchisi hech kimni qiziqtirmadi. Odamlar yer tagiga qochdi: urushdan emas, uyatdan. Siz bunkerga kirib, yengil nafas oldingiz. Shu payt shiftdan ovoz keldi: \"Sizlarni ham ko'ryapman\"."];
+// Har 2 raundda bunkerdagi holat: matn, yangi jihoz, ta'siri
+// sog, gen, yuk - {A} ning shu kartasi yangilanadi va ochiladi; t30, t90 - bahs shuncha soniya
+const HOL=[
+[["Zombilar to'yona olib keldi: ventilyatsiyadan bitta qo'l tushdi va u hali qimirlayapti. Uni ushlagan {A} o'zini g'alati his qilyapti.", "Ventilyatsiyada o'ynoqi zombi qo'li bor", "sog"], ["Kelin bunkerni topdi. U eshikni sindirmayapti, u kuyov qidiryapti. Tanlovi {A}ga tushdi. Muhokamaga vaqt kam, karnay yaqinlashyapti.", "Eshik tagida to'y dasturxoni yozilgan, taomlar qimirlaydi", "t30"]],
+[["Chaynik bunkerdagi hamma jihozni o'z tomoniga og'dirdi. Kechasi ular {A}ning yukini tintuv qilib, almashtirib qo'ydi.", "Muzlatgich qulflandi, ochilishi uchun kechirim so'rash kerak", "yuk"], ["Chaynik muzokara taklif qildi: bitta odamni bersangiz, choy qaynatib beradi. U shoshirmayapti, uning vaqti ko'p.", "Chaynik endi komendant, buyruqlari hushtak bilan", "t90"]],
+[["Filtr radiatsiyani o'tkazib yubordi. Ertalab {A} boshqacha uyg'ondi va ko'zguga qarab, uzoq jim turdi.", "Yarqiraydigan ko'lmak paydo bo'ldi, tunda chiroq o'rnida", "gen"], ["Radiodan tanish ovoz keldi: ikkala prezident mehmonga kelyapti. Ular mast va qo'llarida yana bitta tugma bor.", "Eshik oldida prezidentlar, sovg'asi raketa", "t30"]],
+[["Virus tirqishdan kirdi. Birinchi bo'lib {A} yuqtirdi va butun kecha generatorga she'r o'qidi.", "Karantin burchagi: parda, sham va shubhali musiqa", "sog"], ["Hamma bir-biriga yoqib qoldi. Muhokama cho'zilyapti, chunki hech kim hech kimni haydagisi kelmayapti.", "Yagona krovat sindi, sababini hech kim aytmaydi", "t90"]],
+[["Ko'rinmas inspektor kirib, mulkni ro'yxatga oldi. {A}ning yuki musodara qilinib, o'rniga boshqasi qoldirildi.", "Hamma narsaga \"garovda\" degan stiker yopishtirilgan", "yuk"], ["Oxirgi ogohlantirish keldi: bitta odam qarzni yopadi. Taymer devorda yonib turibdi.", "Devorda qarz hisoblagichi, u tez aylanyapti", "t30"]],
+[["Devordan tuxum topildi, futbol to'pidek. Kechasi u yorildi va ichidan chiqqan bola {A}ni \"onajon\" dedi.", "Suvarak bolasi bor, oyiga 40 kilo o'sadi", "gen"], ["Ularning podshosi mo'ylovini eshik tirqishidan kiritib, sizni bittalab hidlayapti. Tez hal qiling.", "Tirqishdan ulkan mo'ylov chiqib turibdi, u eshitadi", "t30"]],
+[["Isitish o'chdi. Hamma bitta ko'rpaga kirdi va {A} haqida ortiqcha narsa bilib oldi.", "Ko'rpa bitta, navbat jadvali bor", "sog"], ["Sobiqlar eshikni eritdi. Ular isinishni emas, gaplashib olishni xohlaydi. Bu uzoq davom etadi.", "Dahlizda sobiqlar o'tiribdi, choy so'rayapti", "t90"]],
+[["Pastki qavatdan komissiya keldi. Hujjatlarga ko'ra, {A} 1974-yilda o'lgan. Endi yangi hujjat kerak.", "Navbat raqamini beruvchi skelet o'tiribdi", "gen"], ["O'liklar ijara haqini so'radi: bitta tirik odam. Shartnomani o'qishga vaqt berishdi, u 90 bet.", "Ijara shartnomasi bor, imzo qon bilan", "t90"]],
+[["Ombordagi no'xat xaltasi yirtildi va kimdir uni kechasi yegan. Tekshiruv {A}ga olib keldi.", "Gaz datchigi o'rnatildi, u to'xtamay chalinadi", "sog"], ["Havo quyuqlashdi, uni endi ko'rsa bo'ladi. Uzoq gapirganlar hushidan ketyapti, qisqa gapiring.", "Havoni pichoq bilan kesib, bo'lib olish mumkin", "t30"]],
+[["Poldan suv chiqdi va u bilan birga sakkizoyoq tergovchi keldi. {A}ning yukini dalil sifatida almashtirib qo'ydi.", "Polda tizzagacha suv, ichida kimdir suzyapti", "yuk"], ["Katta kit eshikni taqillatdi. U hukm chiqarishdan oldin hammani tinglamoqchi, shoshilmaydi.", "Illyuminatorda ulkan ko'z, u qovog'ini yummaydi", "t90"]],
+[["Zerikishdan hamma eski suratlarni ko'rsata boshladi. {A}ning ortiqcha surati chiqib qoldi.", "Devorda qog'oz tarmoq: hamma yozadi va layk chizadi", "gen"], ["Blogerlar qabilasi bunkerni o'rab oldi va ommaviy ovoz berish talab qilyapti. Efir 30 soniyadan keyin.", "Eshik tagida halqa chiroqlar, yorug'lik o'chmaydi", "t30"]],
+[["Oy pastga engashib, {A} haqida hamma narsani aytib berdi. Bir qismi yolg'on, lekin yomonrog'i rost.", "Shiftda oy nuri tushadigan teshik bor, u gapiradi", "sog"], ["Oy tunda hammaning tushini baland ovozda o'qib berdi. Endi bahs uchun mavzu ko'p.", "Tushlar kitobi bor, uni oy yozgan, 18+", "t90"]]];

@@ -9,7 +9,7 @@
 <meta property="og:description" content="Tashqarida falokat. Bunkerda joy faqat yarmingizga yetadi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c62a1b'/%3E%3Cpath d='M5 27V17a11 11 0 0 1 22 0v10z' fill='%230d100e'/%3E%3Cpath d='M12 27v-9h8v9z' fill='%2386e3cb'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Russo+One&family=Saira+Stencil+One&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0d100e;--wall:#171c18;--room:#252c26;--deep:#080a09;--paper:#cbc3a7;--ink:#17170f;--red:#c62a1b;--mint:#a8d8a0;--soft:#a3aa9a;--edge:#475046}
 *{box-sizing:border-box;min-width:0}
@@ -18,7 +18,7 @@ body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://
 h1,h2,h3{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(64px,9.4vw,124px);line-height:.9}h2{font-size:clamp(28px,4.6vw,46px)}h3{font-size:21px}
 p{margin:0;max-width:66ch}
-.wrap{max-width:1120px;margin:auto;padding:24px max(16px,4vw) 64px;display:grid;gap:22px}
+.wrap{overflow-x:clip;max-width:1120px;margin:auto;padding:24px max(16px,4vw) 64px;display:grid;gap:22px}
 button,input{font:inherit;color:inherit}
 button{min-height:48px;padding:10px 20px;border:0;border-radius:4px;background:var(--room);color:#e4e0d0;font-weight:500;cursor:pointer;box-shadow:inset 0 1px #ffffff1c,inset 0 -3px #0006}
 button:hover{filter:brightness(1.15)}button:active{transform:translateY(1px)}button:disabled{opacity:.4;cursor:default;filter:none}
@@ -51,7 +51,8 @@ ol{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}ol::marker,li
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
 .names div{display:flex;gap:6px}.names button{padding:0 14px}
 .sky{background:#741a12;color:#fff;border-radius:4px;padding:22px;display:grid;gap:10px;box-shadow:inset 0 0 70px #2b0704}
-details.sky{padding:0 22px}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"Hikoya";text-decoration:underline;font-size:15px}details[open] summary::after{content:"Yig'ish"}details p{padding-bottom:12px}
+details.sky{padding:0 22px}summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}:lang(ru) summary::after{content:"История"}:lang(ru) details[open] summary::after{content:"Свернуть"}
+summary::after{content:"Hikoya";text-decoration:underline;font-size:15px}details[open] summary::after{content:"Yig'ish"}details p{padding-bottom:12px}
 .sky.ok{background:#2f4a30;box-shadow:inset 0 0 70px #0c1a0d}
 .radio{background:var(--deep);border:2px solid var(--edge);border-radius:4px;padding:14px 16px;color:var(--mint);display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
 .radio svg{width:44px}
@@ -78,6 +79,10 @@ dl{margin:0;display:grid;gap:0}dl div{display:grid;grid-template-columns:74px 1f
 .step{display:flex;align-items:center;gap:8px}.step b{min-width:2ch;text-align:center;font-size:22px}.step button{min-width:48px;padding:0;font-size:22px}
 .pick{display:grid;gap:10px;width:100%;max-width:420px}.big{grid-template-columns:minmax(0,1fr)}
 .tale{display:grid;gap:18px;counter-reset:x}.tale div{background:var(--wall);padding:18px 20px;border-radius:4px;display:grid;gap:6px}.tale h3{color:var(--mint)}.tale p{font-size:18px}
+.lang{display:flex;gap:6px}.lang button{min-height:44px;padding:6px 14px;font-size:15px}.lang [aria-pressed=true]{background:#cbc3a7;color:#17170f}
+:lang(ru) :is(h1,h2,h3,.time,.code,.stamp){font-family:"Russo One",Impact,sans-serif}:lang(ru) h1{font-size:clamp(52px,8vw,104px)}:lang(ru) svg text{font-family:"Russo One",Impact,sans-serif;font-size:19px}
+.ev{background:#5b4410;color:#fff;border-radius:4px;padding:18px 20px;display:grid;gap:8px;border-top:10px solid;border-image:repeating-linear-gradient(-45deg,#b98d1c 0 14px,#11130f 14px 28px) 10}.ev .ef{font-weight:700}.ev.new{animation:flip .4s ease-out}
+.bk .brk{color:#a08a83;background:#2a1512}.bk em{color:#ff9a88;font-style:normal}.bk .add{background:#5b4410;color:#fff}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .rooms button{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center;text-align:left;padding:16px;background:var(--wall);box-shadow:inset 0 0 0 2px var(--edge),inset 0 -5px #0008}
 .rooms svg{grid-row:span 2;width:64px}.rooms span{color:var(--mint);font-weight:400}
@@ -88,7 +93,7 @@ dl{margin:0;display:grid;gap:0}dl div{display:grid;grid-template-columns:74px 1f
 .crew>div{background:var(--paper);color:var(--ink);padding:10px;border-radius:3px;display:grid;gap:8px;align-content:start;overflow-wrap:anywhere}.crew .no{background:none;border:2px dashed var(--edge);color:var(--soft);place-content:center;text-align:center;min-height:150px}
 .crew button{background:#2b2c22;min-height:44px;padding:4px 10px}
 .fld{display:grid;gap:6px;max-width:420px}.fld input{font-size:20px}
-.net{color:#ffb3a5}.net:empty{display:none}.mine .no{color:#6d6a55}.mine dl div{grid-template-columns:74px 1fr auto;align-items:start}.mine dd small{display:block;color:#6d1a10;font-weight:400;font-size:14px}
+.net{color:#ffb3a5}.net:empty{display:none}.mine .no{color:#6d6a55}.mine dl div{align-items:start}.mine dl button{grid-column:2;justify-self:start}.mine dd small{display:block;color:#6d1a10;font-weight:400;font-size:14px}
 dialog{border:2px solid var(--edge);border-radius:6px;background:#121613;color:#e4e0d0;width:min(560px,94vw);max-height:90vh;overflow:auto;padding:22px}
 dialog::backdrop{background:#030403e0}dialog>div{display:grid;gap:16px}
 a{color:var(--mint)}
@@ -100,8 +105,9 @@ a{color:var(--mint)}
 <main id="app"></main>
 <dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" integrity="sha384-u4uqeACkFcoKl57rBQJHVGDd1pqhW4w8X3WjTu1ZksPdxoLqdt34jpoNkJisE25W" crossorigin="anonymous"></script>
-<script src="cards.js?v=4"></script>
-<script src="game.js?v=6"></script>
-<script src="online.js?v=6"></script>
+<script src="cards.js?v=8"></script>
+<script src="ru.js?v=8"></script>
+<script src="game.js?v=8"></script>
+<script src="online.js?v=8"></script>
 </body>
 </html>
