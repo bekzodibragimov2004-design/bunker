@@ -27,7 +27,8 @@ const idx=(i,c)=>S.rep[i+"-"+c]??i;
 const bio=i=>G().d[1][idx(i,1)];
 const txt=(i,c)=>c===1?bio(i).t:G().d[c][idx(i,c)];
 const alive=()=>S.names.map((_,i)=>i).filter(i=>!S.out.includes(i));
-const order=()=>{const n=S.names.length;return S.names.map((_,k)=>(k+S.round-1)%n).filter(i=>!S.out.includes(i))};
+// bu raundda hali karta ochmaganlar: navbat yo'q, kim xohlasa o'sha ochadi
+const waiting=()=>alive().filter(i=>!(S.done||[]).includes(i)&&S.open[i].some(o=>!o));
 const save=()=>{try{localStorage.setItem("bunker3"+SK,JSON.stringify(S))}catch{}};
 const btn=(a,t,c="",v="",x="")=>`<button class="${c}" data-a="${a}" data-v="${v}" ${x}>${t}</button>`;
 const cards=(i,all)=>"<dl>"+CAT.map((c,k)=>all||S.open[i][k]?`<div><dt>${c}</dt><dd>${esc(txt(i,k))}</dd></div>`:"").join("")+"</dl>";
@@ -84,7 +85,7 @@ const V={
 home:()=>`<header class="hero"><div class="torch"></div><div class="in"><div class="t">${langBtns()}<h1>${LANG==="ru"?"Бункер":"Bunker"}</h1><p>Tashqarida dunyo tugadi. Ichkarida joy yarmingizga yetadi. Yolg'on gapiring, qo'rqiting, yalining, faqat eshik ortida qolmang.</p>
 ${homeBtns()}<p class="soft" style="font-size:15px">18+. Qo'pol hazil bor, xafa bo'ladiganlar tashqarida qolsin.</p></div>${ART}</div></header><div class="haz"></div>
 <div class="wrap">${homeRooms()}
-<h2>Qanday o'ynaladi</h2><ol><li>Har kim 7 ta yashirin karta oladi: kasb, gen, sog'liq, hobbi, yuk, fakt va maxsus imkoniyat.</li><li>O'yin 5 raund. Har raundda bunkerdan yangi sir ochiladi va radiodan tashqaridagi xabar keladi.</li><li>Navbat bilan har kim bitta kartasini ochadi va 30 soniyada o'zini himoya qiladi. 1-raundda hamma kasbini ochadi.</li><li>Har 2 raundda falokat bunkerga ham yetib keladi: jihozlar buziladi, kimningdir kartasi o'zgaradi yoki bahs vaqti almashadi.</li><li>1 daqiqa umumiy bahs, keyin ovoz berish. Eng ko'p ovoz olgan odam tashqarida qoladi.</li><li>5 kishidan 2 tasi bunkerda qoladi va yutadi, 3 tasi tashqarida qoladi.</li><li>Ovoz teng bo'lsa, 30 soniyadan oxirgi so'z va qayta ovoz. Yana teng bo'lsa, qur'a tashlanadi.</li><li>Maxsus kartani istalgan paytda ochib ishlatish mumkin. Oxirgi chiqqan o'yinchi ham ovoz beradi.</li></ol><div class="row">${btn("demo","Botlar bilan sinab ko'rish")}${btn("setup","Bitta telefonda o'ynash","line")}</div></div>`,
+<h2>Qanday o'ynaladi</h2><ol><li>Har kim 7 ta yashirin karta oladi: kasb, gen, sog'liq, hobbi, yuk, fakt va maxsus imkoniyat.</li><li>O'yin 5 raund. Har raundda bunkerdan yangi sir ochiladi va radiodan tashqaridagi xabar keladi.</li><li>Har raundda har kim xohlagan bitta kartasini ochadi va 30 soniyada o'zini himoya qiladi. Navbat yo'q: kim birinchi bossa, o'sha birinchi gapiradi.</li><li>Har 2 raundda falokat bunkerga ham yetib keladi: jihozlar buziladi, kimningdir kartasi o'zgaradi yoki bahs vaqti almashadi.</li><li>1 daqiqa umumiy bahs, keyin ovoz berish. Eng ko'p ovoz olgan odam tashqarida qoladi.</li><li>5 kishidan 2 tasi bunkerda qoladi va yutadi, 3 tasi tashqarida qoladi.</li><li>Ovoz teng bo'lsa, 30 soniyadan oxirgi so'z va qayta ovoz. Yana teng bo'lsa, qur'a tashlanadi.</li><li>Maxsus kartani istalgan paytda ochib ishlatish mumkin. Oxirgi chiqqan o'yinchi ham ovoz beradi.</li></ol><div class="row">${btn("demo","Botlar bilan sinab ko'rish")}${btn("setup","Bitta telefonda o'ynash","line")}</div></div>`,
 setup:()=>`<div class="wrap"><div class="row sp"><h2>Kimlar o'ynaydi?</h2>${btn("home","Bosh sahifa","line")}</div>
 <div class="names">${S.names.map((n,i)=>`<div><input type="text" id="n${i}" data-n="${i}" maxlength="18" value="${esc(n)}" placeholder="${i+1}-o'yinchi" aria-label="${i+1}-o'yinchi ismi" autocomplete="off">${S.names.length>4?btn("del","×","line",i,`aria-label="${i+1}-o'yinchini olib tashlash"`):""}</div>`).join("")}</div>
 <div class="row">${btn("add","O'yinchi qo'shish","","",S.names.length>15?"disabled":"")}<span class="soft">${S.names.length} kishi: ${seats(S.names.length)} tasi bunkerga kiradi</span></div>
@@ -97,11 +98,13 @@ ${S.phase==="end"?P:disaster(G())+radio()+evHtml(event(),S.phase==="bunker")+bun
 };
 const radio=()=>S.round>1?`<div class="radio ${S.phase==="bunker"?"new":""}">${RAD}<p>${esc(G().dis[3][S.round-2])}</p></div>`:"";
 const disaster=g=>`<details class="sky" ${S.scr!=="play"||S.phase==="bunker"&&S.round===1?"open":""}><summary><h3>${esc(g.dis[0])}</h3></summary><p>${esc(g.dis[1])}</p><p>${esc(DAV[g.di])}</p><p><b>Yashirinish muddati: ${g.dis[2]}. Joy: ${seats(g.n)} kishiga.</b></p></details>`;
-const board=()=>{const cur=S.phase==="turn"?order()[S.turn]:-1;return`<div class="ppl">${[...alive(),...S.out].map(i=>{const o=S.out.includes(i);return`<article class="pl ${o?"off":""} ${i===cur?"on":""}"><header>${mug(i)}<div><h3>${nm(i)}</h3>${o?`<span class="stamp">Chiqarildi</span>`:btn("sheet","Kartalar","",i,`aria-label="${nm(i)} kartalari"`)}</div></header>${S.open[i].some(Boolean)?cards(i):`<div class="dots" role="img" aria-label="7 ta yopiq karta">${CAT.map(()=>"<i></i>").join("")}</div>`}</article>`}).join("")}</div>`};
+const board=()=>{const cur=S.phase==="turn"?S.cur:-1;return`<div class="ppl">${[...alive(),...S.out].map(i=>{const o=S.out.includes(i);return`<article class="pl ${o?"off":""} ${i===cur?"on":""}"><header>${mug(i)}<div><h3>${nm(i)}</h3>${o?`<span class="stamp">Chiqarildi</span>`:btn("sheet","Kartalar","",i,`aria-label="${nm(i)} kartalari"`)}</div></header>${S.open[i].some(Boolean)?cards(i):`<div class="dots" role="img" aria-label="7 ta yopiq karta">${CAT.map(()=>"<i></i>").join("")}</div>`}</article>`}).join("")}</div>`};
 const pv=()=>{const p=plan(S.names.length)[S.round-1];return p?`Bu raundda ${p} kishi chiqadi.`:"Bu raundda ovoz berish yo'q."};
-function bunker(){return`<h3>Bunker haqida yangi ma'lumot</h3><p>${pv()} ${S.round===1?"Hamma kasb kartasini ochadi.":"Har kim xohlagan bitta kartasini ochadi."}</p><div>${btn("obun","Bunker kartasini ochish","go")}</div>`}
-function turn(){const i=order()[S.turn],o=S.open[i];const last=S.turn===order().length-1;
- return`<h3>Navbat: ${nm(i)}</h3>${S.did?`<p>30 soniyada tushuntiring: nega bu karta bilan ham sizni ichkarida qoldirish kerak?</p>${timer()}<div>${btn("next",last?"Umumiy bahsga o'tish":"Keyingi o'yinchi","go")}</div>`:`<p>${S.round===1?"Kasb kartangizni oching.":"Qaysi kartani ochasiz?"}</p><div class="row">${CAT.map((c,k)=>o[k]||(S.round===1&&k)?"":btn("open",c,"go",i+"-"+k)).join("")||btn("next","Keyingisi","go")}</div>`}`}
+function bunker(){return`<h3>Bunker haqida yangi ma'lumot</h3><p>${pv()} Har kim xohlagan bitta kartasini ochadi.</p><div>${btn("obun","Bunker kartasini ochish","go")}</div>`}
+function turn(){const w=waiting(),i=S.cur;
+ if(S.did)return`<h3>Gapiryapti: ${nm(i)}</h3><p>30 soniyada tushuntiring: nega bu karta bilan ham sizni ichkarida qoldirish kerak?</p>${timer()}<div>${btn("next",w.length?"Keyingi o'yinchi":"Umumiy bahsga o'tish","go")}</div>`;
+ if(i>=0)return`<h3>Navbat: ${nm(i)}</h3><p>Qaysi kartani ochasiz?</p><div class="row">${CAT.map((c,k)=>S.open[i][k]?"":btn("open",c,"go",i+"-"+k)).join("")}</div><div>${btn("who","Boshqa o'yinchi","line",-1)}</div>`;
+ return`<h3>Kim karta ochadi?</h3><p>Navbat yo'q: kim xohlasa, o'sha birinchi ochadi.</p><div class="row">${w.map(x=>btn("who",nm(x),"go",x)).join("")}</div><div>${btn("skipall","Kutmasdan bahsga o'tish","line")}</div>`}
 const topic=()=>S.round>2?G().thr[S.round-3]:null;
 function talk(){const q=topic();return`<h3>Umumiy bahs</h3><p>Kim foydali, kim xavfli, kim shunchaki hidlanib turibdi? ${pv()}</p>${q?`<p><b>${esc(q[0])}.</b> ${esc(q[1])} Kim hal qiladi?</p>`:""}${timer()}<div>${S.left?btn("tovote","Ovoz berishga o'tish","go"):btn("nextr","Keyingi raund","go")}</div>`}
 function vote(){return`<h3>${S.re?"Qayta ovoz: "+S.cand.map(nm).join(", "):"Ovoz berish"}</h3><p>Yashirin usulda telefon qo'ldan qo'lga o'tadi. Ochiq usulda hamma birdan barmog'i bilan ko'rsatadi, siz sanaysiz.</p><div class="row">${btn("secret","Yashirin ovoz","go")}${btn("hand","O'zimiz sanaymiz")}</div>`}
@@ -124,7 +127,7 @@ const sheet=i=>pop(`<h2>${nm(i)}</h2><div class="list">${CAT.map((c,k)=>`<div><s
 
 /* ---- amallar ---- */
 const swapCard=(i,k)=>{const n=S.names.length,len=G().d[k].length;S.rep[i+"-"+k]=n+S.repN%(len-n);S.repN++};
-const startRound=()=>{S.phase="bunker";S.turn=0;S.did=false;S.left=plan(S.names.length)[S.round-1];
+const startRound=()=>{S.phase="bunker";S.turn=0;S.did=false;S.cur=-1;S.done=[];S.left=plan(S.names.length)[S.round-1];
  // har 2 raundda (3 va 5-raund boshida) falokat bunkerga yetib keladi
  if(S.round===3||S.round===5){const e=HOL[G().di][S.round===3?0:1],a=alive(),w=a[Math.floor(Math.random()*a.length)],k={sog:2,gen:1,yuk:4}[e[2]];if(k){swapCard(w,k);S.open[w][k]=true}S.ev={r:S.round,w}}};
 const HOLN={sog:"sog'liq",gen:"gen",yuk:"yuk"};
@@ -151,9 +154,10 @@ peek(v){peekCover(+v);return 1},peek2(v){pop(`<h2>${nm(+v)}</h2><div class="pl">
 close(){dlg.close();dlg.innerHTML="";return 1},sheet(v){sheet(+v);return 1},
 open2(v){doOpen(v);sheet(+v.split("-")[0]);return 2},
 rep(v){const[i,k]=v.split("-");swapCard(+i,+k);sheet(+i);return 2},
-obun(){S.bun=S.round;S.phase="turn";S.turn=0;S.did=false},
-open(v){doOpen(v);S.did=true;setT(30)},
-next(){S.did=false;if(++S.turn>=order().length){S.phase="talk";setT(talkS())}},
+obun(){S.bun=S.round;S.phase="turn";if(!waiting().length)A.skipall()},
+who(v){S.cur=+v},skipall(){S.did=false;S.cur=-1;S.phase="talk";setT(talkS())},
+open(v){doOpen(v);S.cur=+v.split("-")[0];S.done.push(S.cur);S.did=true;setT(30)},
+next(){S.did=false;S.cur=-1;S.turn++;if(!waiting().length)A.skipall()},
 nextr(){S.round++;startRound()},
 tovote(){S.re=false;toVote(alive())},secret(){S.phase="pass";S.k=0;S.tal={};shown=null},hand(){S.phase="tally"},
 vshow(){shown="v"},cast(v){S.tal[v]=(S.tal[v]||0)+1;shown=null;if(++S.k>=voters().length)S.phase="tally"},
@@ -164,7 +168,7 @@ after(){if(S.left>0){S.phase="talk";setT(talkS())}else if(S.round<5){S.round++;s
 undo(){S=JSON.parse(H.pop());shown=null;setT(S.phase==="turn"||S.phase==="tie"?30:talkS())},
 tgo(){if(T.end)T={left:leftT(),end:0};else T={left:0,end:Date.now()+(T.left||30)*1000};$("#tb").textContent=T.end?"To'xtatish":"Vaqtni boshlash";$("#tm").textContent=fmt(leftT());$("#tm").classList.remove("end");return 1}
 };
-const TRACK=new Set("obun open open2 rep next nextr tovote secret hand count revote after".split(" "));
+const TRACK=new Set("obun open open2 rep next skipall nextr tovote secret hand count revote after".split(" "));
 function render(top){if(S.room)roomTick();$("#app").innerHTML=V[S.scr]();if(top)scrollTo(0,0);save()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,key=S.scr+S.phase+S.k+S.turn+S.round;
  if(TRACK.has(a)){H.push(JSON.stringify(S));if(H.length>40)H.shift()}

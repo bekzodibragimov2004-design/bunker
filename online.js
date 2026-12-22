@@ -47,9 +47,9 @@ async function advert(){if(!hosting()||S.room.demo)return;const r=S.room;send(PF
 const ph=()=>S.room?.on?S.phase:"";
 function pub(){const r=S.room,b={name:r.name,ph:ph(),rd:S.round,te:T.end};
  b.pl=r.pl.map((p,i)=>({n:p.name,av:p.av,on:i===0||Date.now()-(p.at||0)<32000?1:0}));
- if(!b.ph)return{...b,te:0};const g=G(),o=order();
+ if(!b.ph)return{...b,te:0};const g=G();
  b.pl.forEach((p,i)=>{p.o=CAT.map((_,k)=>S.open[i][k]||S.phase==="end"?txt(i,k):null);p.x=S.out.indexOf(i)+1});
- Object.assign(b,{turn:S.phase==="turn"?o[S.turn]:-1,last:S.turn===o.length-1,did:!!S.did,left:S.left,pv:pv(),dis:[g.dis[0],g.dis[1],g.dis[2],DAV[g.di]],ev:event(),brk:broken(),add:added(),radio:S.round>1?g.dis[3][S.round-2]:"",bun:g.bun.map((x,i)=>i<S.bun?x:null),topic:S.phase==="talk"?topic():null,re:!!S.re,cand:S.cand||[],vt:S.phase==="vote"?voters():[],vd:Object.keys(S.votes||{}).map(Number),tal:S.phase==="tally"?S.tal:null,lot:!!S.lot,fate:S.phase==="out"?g.taq[S.out.length-1]:"",tale:S.phase==="end"?tale():null});
+ Object.assign(b,{turn:S.phase==="turn"&&S.did?S.cur:-1,wait:S.phase==="turn"?waiting():[],did:!!S.did,left:S.left,pv:pv(),dis:[g.dis[0],g.dis[1],g.dis[2],DAV[g.di]],ev:event(),brk:broken(),add:added(),radio:S.round>1?g.dis[3][S.round-2]:"",bun:g.bun.map((x,i)=>i<S.bun?x:null),topic:S.phase==="talk"?topic():null,re:!!S.re,cand:S.cand||[],vt:S.phase==="vote"?voters():[],vd:Object.keys(S.votes||{}).map(Number),tal:S.phase==="tally"?S.tal:null,lot:!!S.lot,fate:S.phase==="out"?g.taq[S.out.length-1]:"",tale:S.phase==="end"?tale():null});
  return b}
 let chain=Promise.resolve();
 function push(){if(!hosting())return;P=pub();const r=S.room,j=JSON.stringify(P);
@@ -73,20 +73,22 @@ function fromPlayer(d){if(!d||typeof d.id!=="string"||d.id===me.id)return;const 
  if(play1(i,d.a,d.v))moved()}
 // sahifa har safar tepaga sakramasin: faqat yangi bosqichda yoki navbat sizga kelganda
 let lastStage="";
-function jump(){if(!P||!P.ph)return false;const k=[P.ph,P.rd,P.pl.filter(p=>p.x).length,P.re,P.ph==="turn"&&my&&P.turn===my.i].join();const j=k!==lastStage&&!(P.ph==="turn"&&!(my&&P.turn===my.i));lastStage=k;return j}
+function jump(){if(!P||!P.ph)return false;const say=P.ph==="turn"&&!!P.did&&!!my&&P.turn===my.i,k=[P.ph,P.rd,P.pl.filter(p=>p.x).length,P.re,say].join(),j=k!==lastStage&&!(P.ph==="turn"&&!say&&lastStage.endsWith("true"));lastStage=k;return j}
 function moved(){render();if(jump())scrollTo(0,0)}
 // sinov: 4 ta bot, xabar tashqariga yuborilmaydi
-let botAt=0;
-setInterval(()=>{if(!hosting()||!S.room.demo||S.scr!=="room")return;const r=S.room,now=Date.now();r.pl.forEach(p=>p.at=now);if(!ph()||now<botAt||dlg.open)return;
- const pick=a=>a[Math.floor(Math.random()*a.length)];let ok=false;
- if(S.phase==="turn"){const i=order()[S.turn];if(i>0){if(S.did)ok=play1(i,"next");else{const k=[0,1,2,3,4,5,6].filter(k=>!S.open[i][k]);ok=play1(i,"open",S.round===1?0:pick(k))}botAt=now+(S.did?5000:1500)}}
+let botAt=0,botKey="";
+setInterval(()=>{if(!hosting()||!S.room.demo||S.scr!=="room")return;const r=S.room,now=Date.now();r.pl.forEach(p=>p.at=now);if(!ph()||dlg.open)return;
+ // yangi holatda biroz kutadi, toki siz ham birinchi bo'lib ocha olasiz
+ const key=[S.phase,S.round,S.turn,S.did,S.re].join();if(key!==botKey){botKey=key;botAt=now+(S.phase!=="turn"?900:S.did?5000:waiting().includes(0)?6000:1500);return}
+ if(now<botAt)return;const pick=a=>a[Math.floor(Math.random()*a.length)];let ok=false;
+ if(S.phase==="turn"){if(S.did){if(S.cur>0)ok=play1(S.cur,"next")}else{const i=pick(waiting().filter(i=>i>0));if(i)ok=play1(i,"open",pick([0,1,2,3,4,5,6].filter(k=>!S.open[i][k])))}}
  else if(S.phase==="vote"){const i=voters().find(i=>i>0&&S.votes[i]===undefined);if(i!==undefined){ok=play1(i,"vote",pick(S.cand.filter(c=>c!==i)));botAt=now+900}}
  if(ok)moved()},300);
 // o'yinchining harakati (egasi ham shu yo'ldan o'tadi)
-function play1(i,a,v){const cur=S.phase==="turn"&&order()[S.turn]===i;if(!ph())return false;
- if(a==="open"&&cur&&!S.did&&Number.isInteger(v)&&v>=0&&v<7&&!S.open[i][v]&&(S.round>1||v===0)){remember();A.open(i+"-"+v);return true}
+function play1(i,a,v){if(!ph())return false;const cur=S.phase==="turn"&&S.did&&S.cur===i;
+ if(a==="open"&&S.phase==="turn"&&!S.did&&waiting().includes(i)&&Number.isInteger(v)&&v>=0&&v<7&&!S.open[i][v]){remember();A.open(i+"-"+v);return true}
  if(a==="joker"&&!S.open[i][6]&&!S.out.includes(i)&&S.phase!=="end"){remember();S.open[i][6]=true;return true}
- if(a==="next"&&cur&&S.did){remember();A.next();return true}
+ if(a==="next"&&cur){remember();A.next();return true}
  if(a==="vote"&&S.phase==="vote"&&voters().includes(i)&&S.cand.includes(v)&&v!==i){S.votes[i]=v;return true}
  return false}
 const remember=()=>{H.push(JSON.stringify(S));if(H.length>40)H.shift()};
@@ -128,9 +130,10 @@ const pn=i=>esc(P.pl[i]?.n??"?");
 const clock=()=>`<div class="time" id="tm" role="timer">${fmt(leftT())}</div>`;
 function stage(){const h=R.host,i=my?my.i:-1,c=P.turn,mineTurn=i>=0&&c===i,p=P.pl;
  switch(P.ph){
- case"bunker":return`<h3>${P.rd}-raund boshlandi</h3><p>${esc(P.pv)} ${P.rd===1?"Hamma kasb kartasini ochadi.":"Har kim xohlagan bitta kartasini ochadi."}</p>${h?`<div>${btn("obun","Bunker sirini ochish","go")}</div>`:`<p class="soft">Xona egasi bunker sirini ochyapti...</p>`}`;
- case"turn":if(mineTurn&&!P.did){const k=CAT.map((_,k)=>k).filter(k=>!p[i].o[k]&&(P.rd>1||!k));return`<h2>Sizning navbatingiz</h2><p>${P.rd===1?"Kasb kartangizni oching.":"Qaysi kartani hammaga ochasiz?"}</p><div class="row">${k.map(k=>btn("ropen",CAT[k],"go",k)).join("")||btn("hskip","Keyingisi","go")}</div>`}
-  return mineTurn?`<h2>Gapiring!</h2><p>Nega bu karta bilan ham sizni ichkarida qoldirish kerak?</p>${clock()}<div>${btn("rnext","Gapirib bo'ldim","go")}</div>`:`<h3>Navbat: ${pn(c)}</h3><p>${P.did?"U o'zini himoya qilyapti. Eshiting va xatosini toping.":"U qaysi kartani ochishni o'ylayapti..."}</p>${P.did?clock():""}${h?`<div>${btn("hskip","O'tkazib yuborish","line")}</div>`:""}`;
+ case"bunker":return`<h3>${P.rd}-raund boshlandi</h3><p>${esc(P.pv)} Har kim xohlagan bitta kartasini ochadi.</p>${h?`<div>${btn("obun","Bunker sirini ochish","go")}</div>`:`<p class="soft">Xona egasi bunker sirini ochyapti...</p>`}`;
+ case"turn":{const w=P.wait||[],rest=w.length?`<p class="soft">Hali ochmaganlar: ${w.map(pn).join(", ")}</p>`:"",skip=(a,t)=>h?`<div>${btn(a,t,"line")}</div>`:"";
+  if(P.did)return mineTurn?`<h2>Gapiring!</h2><p>Nega bu karta bilan ham sizni ichkarida qoldirish kerak?</p>${clock()}<div>${btn("rnext","Gapirib bo'ldim","go")}</div>`:`<h3>Gapiryapti: ${pn(c)}</h3><p>U o'zini himoya qilyapti. Eshiting va xatosini toping.</p>${clock()}${rest}${skip("hskip","O'tkazib yuborish")}`;
+  return w.includes(i)?`<h2>Xohlagan kartangizni oching</h2><p>Navbat yo'q: kim birinchi bossa, o'sha birinchi gapiradi.</p><div class="row">${CAT.map((c,k)=>p[i].o[k]?"":btn("ropen",c,"go",k)).join("")}</div>${rest}${skip("hskip","Kutmasdan bahsga o'tish")}`:`<h3>O'yinchilar karta tanlayapti...</h3>${rest}${skip("hskip","Kutmasdan bahsga o'tish")}`}
  case"talk":return`<h3>Umumiy bahs</h3><p>Kim foydali, kim xavfli, kim shunchaki hidlanib turibdi? ${esc(P.pv)}</p>${P.topic?`<p><b>${esc(P.topic[0])}.</b> ${esc(P.topic[1])} Kim hal qiladi?</p>`:""}${clock()}${h?`<div>${P.left?btn("tovote","Ovoz berishga o'tish","go"):btn("nextr","Keyingi raund","go")}</div>`:""}`;
  case"vote":{const can=P.vt.includes(i),done=P.vd.includes(i);return`<h2>${P.re?"Qayta ovoz":"Kim tashqarida qolsin?"}</h2>${can&&!done?`<div class="pick">${P.cand.filter(x=>x!==i).map(x=>btn("rvote",pn(x),"go",x)).join("")}</div>`:`<p>${can?"Ovozingiz qabul qilindi, uni hech kim ko'rmaydi.":"Siz bu safar ovoz bermaysiz."}</p>`}<p class="soft">Ovoz berdi: ${P.vd.length} / ${P.vt.length}. Kutilmoqda: ${P.vt.filter(x=>!P.vd.includes(x)).map(pn).join(", ")}</p>${h&&P.vd.length?`<div>${btn("hforce","Kutmasdan sanash","line")}</div>`:""}`}
  case"tally":return`<h3>Ovozlar</h3><div class="list">${P.cand.map(x=>`<div><span>${pn(x)}</span><span class="step">${h?btn("vm","−","",x,`aria-label="${pn(x)}: kamaytirish"`):""}<b>${P.tal[x]|0}</b>${h?btn("vp","+","",x,`aria-label="${pn(x)}: ko'paytirish"`):""}</span></div>`).join("")}</div><p class="soft">${h?"Ovozga ta'sir qiladigan maxsus karta ochilgan bo'lsa, sonlarni to'g'rilang.":"Maxsus kartangiz bo'lsa, hozir oching. Xona egasi natijani tasdiqlaydi."}</p>${h?`<div>${btn("count","Natijani tasdiqlash","go","",P.cand.some(x=>P.tal[x])?"":"disabled")}</div>`:""}`;
@@ -171,7 +174,7 @@ ropen(v){act("open",+v);return 1},rnext(){act("next");return 1},rvote(v){act("vo
 rjoker(){pop(`<h2>Maxsus karta</h2><p>${esc(my.c[6])}</p><p class="soft">Ochsangiz, hamma ko'radi va xona egasi uni bajaradi.</p><div class="row">${btn("rjoker2","Ishlatish","go")}${btn("close","Keyinroq","line")}</div>`);return 1},
 rjoker2(){A.close();act("joker");return 1},
 rhide(){hideMine=!hideMine;return 2},
-hskip(){if(!R.host){act("next");return 1}remember();A.next()},hforce(){remember();closeVote()}
+hskip(){if(!R.host){act("next");return 1}remember();S.did?A.next():A.skipall()},hforce(){remember();closeVote()}
 });
 document.addEventListener("toggle",e=>{if(e.target.id==="story")story=e.target.open},true);
 document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const b={rcode:S.scr==="create"?"mkroom":"rin",rname:"mkroom",pname:"psave"}[e.target.id];if(b)$(`[data-a=${b}]`)?.click()});
