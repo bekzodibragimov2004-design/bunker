@@ -549,7 +549,7 @@ const RU_HOL=[
 
 /* ---- tugma va yozuvlar ---- */
 const RU_UI={
-"Tashqarida dunyo tugadi. Ichkarida joy yarmingizga yetadi. Yolg'on gapiring, qo'rqiting, yalining, faqat eshik ortida qolmang.":"Мир снаружи кончился. Внутри хватит места не всем. Врите, пугайте, умоляйте, только не останьтесь за дверью.",
+"Tashqarida dunyo tugadi. Ichkarida faqat 2 kishiga joy bor. Yolg'on gapiring, qo'rqiting, yalining, faqat eshik ortida qolmang.":"Мир снаружи кончился. Внутри место только для двоих. Врите, пугайте, умоляйте, только не останьтесь за дверью.",
 "18+. Qo'pol hazil bor, xafa bo'ladiganlar tashqarida qolsin.":"18+. Шутки грубые, обидчивые остаются снаружи.",
 "Yangi o'yin yaratish":"Создать игру","O'yinga qo'shilish":"Войти в игру","Xonaga qaytish":"Вернуться в комнату","Davom ettirish":"Продолжить",
 "Ochiq xonalar":"Открытые комнаты","Botlar bilan sinab ko'rish":"Попробовать с ботами","Bitta telefonda o'ynash":"Играть на одном телефоне","Qanday o'ynaladi":"Как играть",
@@ -557,8 +557,9 @@ const RU_UI={
 "O'yin 5 raund. Har raundda bunkerdan yangi sir ochiladi va radiodan tashqaridagi xabar keladi.":"В игре 5 раундов. В каждом открывается новый секрет бункера, а по радио приходят вести снаружи.",
 "Har raundda har kim xohlagan bitta kartasini ochadi va 30 soniyada o'zini himoya qiladi. Navbat yo'q: kim birinchi bossa, o'sha birinchi gapiradi.":"В каждом раунде каждый открывает одну любую карту и 30 секунд защищает себя. Очереди нет: кто первый нажал, тот первый и говорит.",
 "Har 2 raundda falokat bunkerga ham yetib keladi: jihozlar buziladi, kimningdir kartasi o'zgaradi yoki bahs vaqti almashadi.":"Каждые 2 раунда катастрофа добирается и до бункера: ломается оборудование, у кого-то меняется карта или время спора.",
-"1 daqiqa umumiy bahs, keyin ovoz berish. Eng ko'p ovoz olgan odam tashqarida qoladi.":"1 минута общего спора, потом голосование. Кто набрал больше голосов, остаётся снаружи.",
-"5 kishidan 2 tasi bunkerda qoladi va yutadi, 3 tasi tashqarida qoladi.":"Из 5 человек 2 остаются в бункере и побеждают, 3 остаются снаружи.",
+"Keyin 1 daqiqa umumiy bahs. Istagan raundda ovoz berib, odam chiqarsa bo'ladi: eng ko'p ovoz olgan tashqarida qoladi. Hech kimni chiqarmasdan keyingi raundga o'tish ham mumkin.":"Потом 1 минута общего спора. Выгнать голосованием можно в любом раунде: кто набрал больше голосов, остаётся снаружи. Можно и перейти дальше, никого не выгоняя.",
+"Bunkerda qolish uchun hech qanday shart yo'q: kasb, gen yoki sog'liq muhim emas, kim qolishini ovozlar hal qiladi.":"Чтобы остаться в бункере, никаких условий нет: профессия, гены и здоровье не важны, всё решают голоса.",
+"Bunkerda faqat 2 kishi qoladi va yutadi. 2 kishi qolishi bilan o'yin tugaydi, 5-raundda esa ortiqchalar albatta chiqariladi.":"В бункере остаются и побеждают только двое. Как только осталось двое, игра окончена, а в 5-м раунде лишних выгоняют обязательно.",
 "Ovoz teng bo'lsa, 30 soniyadan oxirgi so'z va qayta ovoz. Yana teng bo'lsa, qur'a tashlanadi.":"При равенстве голосов по 30 секунд на последнее слово и переголосование. Снова поровну: решает жребий.",
 "Maxsus kartani istalgan paytda ochib ishlatish mumkin. Oxirgi chiqqan o'yinchi ham ovoz beradi.":"Особую карту можно использовать в любой момент. Последний выбывший тоже голосует.",
 "Hozir ochiq xona yo'q. O'zingiz oching yoki do'stingiz ochishini kuting, xona shu yerda o'zi chiqadi.":"Открытых комнат нет. Создайте свою или подождите друга, его комната появится здесь сама.",
@@ -578,10 +579,10 @@ const RU_UI={
 "Bunker sirini ochish":"Открыть секрет бункера","Xona egasi bunker sirini ochyapti...":"Хозяин открывает секрет бункера...","Xohlagan kartangizni oching":"Откройте любую карту","Navbat yo'q: kim birinchi bossa, o'sha birinchi gapiradi.":"Очереди нет: кто первый нажал, тот первый и говорит.","Navbat yo'q: kim xohlasa, o'sha birinchi ochadi.":"Очереди нет: первым открывает тот, кто хочет.","Kim karta ochadi?":"Кто открывает карту?","Boshqa o'yinchi":"Другой игрок","O'yinchilar karta tanlayapti...":"Игроки выбирают карту...","Kutmasdan bahsga o'tish":"К спору, не дожидаясь","Qaysi kartani ochasiz?":"Какую карту откроете?",
 "Gapiring!":"Говорите!","Nega bu karta bilan ham sizni ichkarida qoldirish kerak?":"Почему вас стоит оставить внутри даже с этой картой?","30 soniyada tushuntiring: nega bu karta bilan ham sizni ichkarida qoldirish kerak?":"Объясните за 30 секунд: почему вас стоит оставить внутри даже с этой картой?","Gapirib bo'ldim":"Я всё сказал",
 "U o'zini himoya qilyapti. Eshiting va xatosini toping.":"Идёт защита. Слушайте и ищите слабое место.","O'tkazib yuborish":"Пропустить","Keyingisi":"Дальше","Keyingi o'yinchi":"Следующий игрок","Umumiy bahsga o'tish":"К общему спору",
-"Umumiy bahs":"Общий спор","Ovoz berishga o'tish":"К голосованию","Keyingi raund":"Следующий раунд","Qayta ovoz":"Переголосование","Kim tashqarida qolsin?":"Кто останется снаружи?",
+"Umumiy bahs":"Общий спор","Hech kimni chiqarmasdan keyingi raund":"Дальше, никого не выгоняя","Keyingi raund":"Следующий раунд","Qayta ovoz":"Переголосование","Kim tashqarida qolsin?":"Кто останется снаружи?",
 "Ovozingiz qabul qilindi, uni hech kim ko'rmaydi.":"Голос принят, его никто не увидит.","Siz bu safar ovoz bermaysiz.":"В этот раз вы не голосуете.","Kutmasdan sanash":"Подсчитать, не дожидаясь",
 "Ovozlar":"Голоса","Ovozga ta'sir qiladigan maxsus karta ochilgan bo'lsa, sonlarni to'g'rilang.":"Если открыта особая карта, влияющая на голоса, поправьте числа.","Maxsus kartangiz bo'lsa, hozir oching. Xona egasi natijani tasdiqlaydi.":"Есть особая карта? Открывайте сейчас. Хозяин подтвердит результат.","Maxsus karta ishlatilgan bo'lsa, sonlarni shu yerda to'g'rilang.":"Если использована особая карта, поправьте числа здесь.","Natijani tasdiqlash":"Подтвердить результат",
-"Har biriga 30 soniyadan oxirgi so'z.":"Каждому по 30 секунд на последнее слово.","Vaqtni yangilash":"Обновить время","Qayta ovoz berish":"Переголосовать","Siz tashqarida qoldingiz":"Вы остались снаружи","Yana bir kishi chiqadi":"Выбывает ещё один","Natijani ko'rish":"Посмотреть итог",
+"Har biriga 30 soniyadan oxirgi so'z.":"Каждому по 30 секунд на последнее слово.","Vaqtni yangilash":"Обновить время","Qayta ovoz berish":"Переголосовать","Siz tashqarida qoldingiz":"Вы остались снаружи","Yana bir kishini chiqarish":"Выгнать ещё одного","Natijani ko'rish":"Посмотреть итог",
 "Siz tomoshabinsiz. Keyingi o'yinda joy bo'lsa, qo'shilasiz.":"Вы зритель. Если в следующей игре будет место, вы войдёте.","Mening kartalarim":"Мои карты","Ko'rsatish":"Показать","Yashirish":"Скрыть","Hammaga ochiq":"Открыта всем","Faqat siz ko'ryapsiz":"Видите только вы","Ishlatish":"Применить",
 "Chiqarildi":"Изгнан","Boshqarish":"Управлять","O'yin tugadi":"Игра окончена","Bekor qilish":"Отменить","Yangi o'yin":"Новая игра","Yangi o'yinni xona egasi boshlaydi.":"Новую игру начнёт хозяин комнаты.","Keyin nima bo'ldi":"Что было потом","Hammaning kartalari":"Карты всех игроков","Bunkerda nima bor":"Что есть в бункере","O'yinchilar":"Игроки","Yopiq":"Закрыто",
 "Eshik yopildi. Ichkaridagilar yutdi, garchi bir-biriga qarab, bunga ishonchi komil bo'lmasa ham.":"Дверь закрыта. Те, кто внутри, победили, хотя, глядя друг на друга, уже в этом не уверены.",
@@ -601,12 +602,11 @@ THR.forEach((t,i)=>{pair([t[0]+".",t[1]],[RU_THR[i][0]+".",RU_THR[i][1]])});
 HIK.slice(0,4).forEach((h,i)=>pair([h[0].split(",")[0],...h[1]],[RU_HIK[i][0],...RU_HIK[i][1]]));
 pair(DAV,RU_DAV);HOL.forEach((h,i)=>h.forEach((e,j)=>pair(e.slice(0,2),RU_HOL[i][j])));
 const years=n=>n+" "+(n%10===1&&n%100!==11?"год":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"года":"лет");
-const people=n=>n+" "+([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"человека":"человек");
 const nms=s=>s.split(", ").map(x=>ruText(x)).join(", ");
 const RX=[
 [/^(.*), ([^,]+)\. Nasl: (bor|yo'q)$/,(_,l,a,f)=>`${RUM.get(l)||l}, ${RU_AGE[a]||a.replace(/^([\d ]+) yosh$/,(_,n)=>n+" "+years(+n.replace(/ /g,"")).split(" ")[1])}. Потомство: ${f==="bor"?"может":"не может"}`],
 [/^(\d+)-o'yinchi$/,"Игрок $1"],[/^(\d+)-raund, jami 5$/,"Раунд $1 из 5"],[/^(\d+)-raund boshlandi$/,"Раунд $1 начался"],
-[/^(.*?) ?Bu raundda (?:(\d+) kishi chiqadi|ovoz berish yo'q)\.(.*)$/,(_,a,n,b)=>[ruPart(a),n?`В этом раунде выбывает ${people(+n)}.`:"В этом раунде голосования нет.",ruPart(b)].filter(Boolean).join(" ")],
+[/^(.*?) ?(Bunkerda 2 kishi qoladi, yana|Oxirgi raund: yana) (\d+) kishi chiqishi kerak\.(.*)$/,(_,a,q,n,b)=>[ruPart(a),`${q[0]==="B"?"В бункере останутся двое":"Последний раунд"}, осталось выгнать: ${n}.`,ruPart(b)].filter(Boolean).join(" ")],
 [/^(.*) Kim hal qiladi\?$/,(_,a)=>ruText(a)+" Кто решит?"],
 [/^(.*): (sog'liq|gen|yuk) kartasi o'zgardi va hammaga ochildi\.$/,(_,a,k)=>`${nms(a)}: новая карта, «${({"sog'liq":"здоровье",gen:"гены",yuk:"багаж"})[k]}», открыта всем.`],
 [/^Gapiryapti: (.*)$/,(_,a)=>"Говорит: "+nms(a)],[/^Hali ochmaganlar: (.*)$/,(_,a)=>"Ещё не открыли: "+nms(a)],[/^Navbat: (.*)$/,(_,a)=>"Ход: "+nms(a)],[/^Yana (\d+) kishi kerak$/,"Нужно ещё игроков: $1"],[/^(\d+) \/ (\d+) kishi$/,"Игроков: $1 из $2"],
@@ -623,7 +623,7 @@ const RX=[
 [/^Endi kartalarini ochmaydi, lekin bahsga qo'shiladi(.*)\.$/,(_,a)=>"Карты больше не открывает, но спорит вместе со всеми"+(a?" и участвует в следующем голосовании":"")+"."],
 [/^(\d+)-o'yinchi ismi$/,"Имя игрока $1"],[/^(\d+)-o'yinchini olib tashlash$/,"Убрать игрока $1"],[/^(\d+)-yuz$/,"Лицо $1"],[/^(.*)ni chiqarish$/,(_,a)=>"Удалить: "+a],[/^(.*) kartalarini boshqarish$/,(_,a)=>"Управлять картами: "+nms(a)],[/^(.*) kartalari$/,(_,a)=>"Карты: "+nms(a)],[/^(.*): kamaytirish$/,(_,a)=>nms(a)+": меньше"],[/^(.*): ko'paytirish$/,(_,a)=>nms(a)+": больше"],
 [/^(.*) bunkeri$/,"Бункер: $1"]];
-const RU_PART={"Har kim xohlagan bitta kartasini ochadi.":"Каждый открывает любую одну карту.","Kim foydali, kim xavfli, kim shunchaki hidlanib turibdi?":"Кто полезен, кто опасен, а кто просто воняет?"};
+const RU_PART={"Har kim xohlagan bitta kartasini ochadi.":"Каждый открывает любую одну карту.","Kim qolsin, kim chiqsin? Hech qanday shart yo'q, xohlagan odamingizni qoldiring.":"Кому остаться, кому уйти? Никаких условий, оставляйте кого хотите."};
 const ruPart=s=>{s=s.trim();return RU_PART[s]||(s?ruText(s):"")};
 function ruText(s){const k=s.trim();if(!k)return s;let v=RUM.get(k);if(v===undefined)for(const[r,f]of RX)if(r.test(k)){v=k.replace(r,f);break}
  return v===undefined?s:s.replace(k,()=>v)}
