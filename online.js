@@ -190,3 +190,9 @@ function bootNet(){sub(PFX+"l/+");connect();const q=new URLSearchParams(location
  if(!R&&["prof","create","code","room"].includes(S.scr))S.scr="home";
  if(q){history.replaceState(null,"",location.pathname+(SK?"?u="+SK:""));if(!(s&&s.rid===q)){want=q;if(!needMe("code"))S.scr="code"}}}
 boot();
+
+/* ---- yangi versiya chiqsa, sahifa o'zi yangilanadi (o'yin va yozish paytida tegmaydi) ---- */
+const VER=/online\.js\?v=(\d+)/,myVer=VER.exec(document.documentElement.innerHTML)?.[1];
+async function checkVer(){if(R||S.scr!=="home")return;try{const v=VER.exec(await(await fetch(location.href,{cache:"reload"})).text())?.[1];
+ if(!v||v===myVer||R||S.scr!=="home"||sessionStorage.getItem("bunker-ver")===v)return;sessionStorage.setItem("bunker-ver",v);location.reload()}catch{}}
+checkVer();document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&checkVer());
