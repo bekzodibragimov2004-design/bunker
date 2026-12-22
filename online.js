@@ -38,12 +38,12 @@ async function onMsg(t,b,ret){if(!t.startsWith(PFX)||b.length>120000)return;cons
  if(!R||R.key!==key)return;
  if(p[2]==="i"){if(hosting())fromPlayer(d);return}
  if(R.host)return;
- if(p[2]==="s"){if(d.seq<=sSeq)return;sSeq=d.seq;if(!ret)R.hostAt=Date.now();if(d.closed){leaveLocal();gone="Xona egasi xonani yopdi.";render(true);return}const ph=P&&P.ph+P.rd+P.turn+P.did;const was=P&&P.pl.filter(x=>x.x).length;P=d;if(P.pl.filter(x=>x.x).length>(was??99))slam();T={left:0,end:P.te>Date.now()?P.te:0};safeRender(ph!==P.ph+P.rd+P.turn+P.did)}
+ if(p[2]==="s"){if(d.seq<=sSeq)return;sSeq=d.seq;if(!ret)R.hostAt=Date.now();if(d.closed){leaveLocal();gone="Xona egasi xonani yopdi.";render(true);return}const was=P&&P.pl.filter(x=>x.x).length;P=d;if(P.pl.filter(x=>x.x).length>(was??99))slam();T={left:0,end:P.te>Date.now()?P.te:0};safeRender(jump())}
  else if(p[2]==="p"&&p[3]===me.id){if(d.seq<=pSeq)return;pSeq=d.seq;if(d.i===-1){leaveLocal();gone="Xona egasi sizni xonadan chiqardi.";render(true);return}my=d;safeRender()}}
 function safeRender(top){if(S.scr!=="room")return;try{render(top)}catch(e){console.warn(e)}}
 
 /* ---- xona egasi ---- */
-async function advert(){if(!hosting())return;const r=S.room;send(PFX+"l/"+r.rid,{name:r.name,host:me.name,av:me.av,n:r.pl.length,st:S.phase?1:0,t:Date.now(),chk:R.chk},true,120)}
+async function advert(){if(!hosting()||S.room.demo)return;const r=S.room;send(PFX+"l/"+r.rid,{name:r.name,host:me.name,av:me.av,n:r.pl.length,st:S.phase?1:0,t:Date.now(),chk:R.chk},true,120)}
 const ph=()=>S.room?.on?S.phase:"";
 function pub(){const r=S.room,b={name:r.name,ph:ph(),rd:S.round,te:T.end};
  b.pl=r.pl.map((p,i)=>({n:p.name,av:p.av,on:i===0||Date.now()-(p.at||0)<32000?1:0}));
@@ -54,7 +54,7 @@ function pub(){const r=S.room,b={name:r.name,ph:ph(),rd:S.round,te:T.end};
 let chain=Promise.resolve();
 function push(){if(!hosting())return;P=pub();const r=S.room,j=JSON.stringify(P);
  const mine=i=>({i,c:ph()?CAT.map((_,k)=>txt(i,k)):null});my=mine(0);
- if(!up())return;const key=R.key,jobs=[];
+ if(!up()||r.demo)return;const key=R.key,jobs=[];
  if(j!==lastPub){lastPub=j;const seq=stamp();jobs.push([PFX+"r/"+r.rid+"/s",{...P,seq}])}
  r.pl.forEach((p,i)=>{if(!i)return;const m=mine(i),q=JSON.stringify(m);if(sentTo[p.id]!==q){sentTo[p.id]=q;jobs.push([PFX+"r/"+r.rid+"/p/"+p.id,{...m,seq:stamp()}])}});
  if(jobs.length){chain=chain.then(async()=>{for(const[t,o]of jobs)send(t,{e:await seal(key,o)},true,21600)}).catch(()=>{});advert()}}
@@ -70,7 +70,18 @@ function fromPlayer(d){if(!d||typeof d.id!=="string"||d.id===me.id)return;const 
  if(i<0){if(ph()||r.pl.length>=MAX_P||(r.ban||[]).includes(d.id))return;const used=r.pl.map(p=>p.av);let av=Math.abs(d.av|0)%16;while(used.includes(av))av=(av+1)%16;r.pl.push({id:d.id,name:String(d.name||"Kimdir").slice(0,14),av,at:Date.now()});beep();render();return}
  const was=Date.now()-(r.pl[i].at||0)<32000;r.pl[i].at=Date.now();
  if(d.a==="hi"){if(!was)render();return}
- if(play1(i,d.a,d.v))render(true)}
+ if(play1(i,d.a,d.v))moved()}
+// sahifa har safar tepaga sakramasin: faqat yangi bosqichda yoki navbat sizga kelganda
+let lastStage="";
+function jump(){if(!P||!P.ph)return false;const k=[P.ph,P.rd,P.pl.filter(p=>p.x).length,P.re,P.ph==="turn"&&my&&P.turn===my.i].join();const j=k!==lastStage&&!(P.ph==="turn"&&!(my&&P.turn===my.i));lastStage=k;return j}
+function moved(){render();if(jump())scrollTo(0,0)}
+// sinov: 4 ta bot, xabar tashqariga yuborilmaydi
+let botAt=0;
+setInterval(()=>{if(!hosting()||!S.room.demo||S.scr!=="room")return;const r=S.room,now=Date.now();r.pl.forEach(p=>p.at=now);if(!ph()||now<botAt||dlg.open)return;
+ const pick=a=>a[Math.floor(Math.random()*a.length)];let ok=false;
+ if(S.phase==="turn"){const i=order()[S.turn];if(i>0){if(S.did)ok=play1(i,"next");else{const k=[0,1,2,3,4,5,6].filter(k=>!S.open[i][k]);ok=play1(i,"open",S.round===1?0:pick(k))}botAt=now+(S.did?5000:1500)}}
+ else if(S.phase==="vote"){const i=voters().find(i=>i>0&&S.votes[i]===undefined);if(i!==undefined){ok=play1(i,"vote",pick(S.cand.filter(c=>c!==i)));botAt=now+900}}
+ if(ok)moved()},300);
 // o'yinchining harakati (egasi ham shu yo'ldan o'tadi)
 function play1(i,a,v){const cur=S.phase==="turn"&&order()[S.turn]===i;if(!ph())return false;
  if(a==="open"&&cur&&!S.did&&Number.isInteger(v)&&v>=0&&v<7&&!S.open[i][v]&&(S.round>1||v===0)){remember();A.open(i+"-"+v);return true}
@@ -79,8 +90,8 @@ function play1(i,a,v){const cur=S.phase==="turn"&&order()[S.turn]===i;if(!ph())r
  if(a==="vote"&&S.phase==="vote"&&voters().includes(i)&&S.cand.includes(v)&&v!==i){S.votes[i]=v;return true}
  return false}
 const remember=()=>{H.push(JSON.stringify(S));if(H.length>40)H.shift()};
-async function openRoom(name,code){const rid=uid(9),key=await mkKey(code,rid);R={rid,code,key,host:true,chk:await seal(key,"bunker")};
- S=fresh();S.scr="room";S.room={rid,code,name,on:false,ban:[],pl:[{id:me.id,name:me.name,av:me.av,at:Date.now()}]};lastPub="";sentTo={};H=[];
+async function openRoom(name,code,demo){const rid=uid(9),key=await mkKey(code,rid);R={rid,code,key,host:true,chk:await seal(key,"bunker")};
+ S=fresh();S.scr="room";S.room={rid,code,name,demo,on:false,ban:[],pl:[{id:me.id,name:me.name,av:me.av,at:Date.now()}]};lastPub="";sentTo={};H=[];
  store.set("bunker-room",{rid,code,host:true});sub(PFX+"r/"+rid+"/i");awake();render(true)}
 
 /* ---- mehmon ---- */
@@ -143,13 +154,14 @@ home(){S.scr="home";want="";gone=null},
 prof(){after="";draftAv=me.av;S.scr="prof"},face(v){const n=$("#pname").value;draftAv=+v;setTimeout(()=>{$("#pname").value=n});return 2},
 psave(){const n=$("#pname").value.trim();if(n.length<2)return err("Ism kamida 2 ta harf bo'lsin.");me={id:me?.id||uid(16),name:n,av:draftAv};store.set("bunker-me",me);S.scr=after||"home";after=""},
 create(){if(!needMe("create"))S.scr="create"},
+async demo(){if(R){S.scr="room";return}if(!me)me={id:uid(16),name:"Siz",av:3};await openRoom("Sinov xonasi","SINOV",true);const av=[...Array(16).keys()].filter(k=>k!==me.av);["Bot Akmal","Bot Lola","Bot Jin","Bot Tamada"].forEach((n,k)=>S.room.pl.push({id:"bot"+k,name:n,av:av[k*3],at:Date.now()}));A.rstart();render(true)},
 list(){if(!needMe("home"))setTimeout(()=>$("#xonalar")?.scrollIntoView({behavior:"smooth"}))},
 back(){S.scr="room"},
 tap(v){want=v;if(R)S.scr="room";else if(!needMe("code"))S.scr="code"},
 mkroom(){const c=cleanCode($("#rcode").value),n=$("#rname").value.trim()||me.name+" bunkeri";if(c.length<4)return err("Kod kamida 4 ta harf yoki raqam bo'lsin.");if(!up())return err("Aloqa hali yo'q. Bir necha soniyadan keyin qayta bosing.");openRoom(n,c);return 1},
 rin(){const c=cleanCode($("#rcode").value),r=rooms[want];if(!c)return err("Kodni yozing.");if(!r)return err("Xona yopilgan.");err("Tekshirilyapti...");enter(want,c,r.chk).then(ok=>{if(!ok)err("Kod noto'g'ri. Xona egasidan qayta so'rang.")});return 1},
 leave(){pop(`<h2>${R.host?"Xona yopilsinmi?":"Xonadan chiqasizmi?"}</h2><p>${R.host?"O'yin hamma uchun tugaydi.":"O'yin ketayotgan bo'lsa, xonaga shu kod bilan qaytib kirsa bo'ladi."}</p><div class="row">${btn("leave2",R.host?"Ha, yopish":"Ha, chiqish","go")}${btn("close","Yo'q","line")}</div>`);return 1},
-leave2(){A.close();const r=R;if(r.host){send(PFX+"l/"+r.rid,null,true);const q=stamp();seal(r.key,{closed:1,seq:q}).then(e=>send(PFX+"r/"+r.rid+"/s",{e},true,600));S.room.pl.slice(1).forEach(p=>send(PFX+"r/"+r.rid+"/p/"+p.id,null,true))}else act("bye");leaveLocal();S.scr="home"},
+leave2(){A.close();const r=R;if(r.host&&S.room.demo){}else if(r.host){send(PFX+"l/"+r.rid,null,true);const q=stamp();seal(r.key,{closed:1,seq:q}).then(e=>send(PFX+"r/"+r.rid+"/s",{e},true,600));S.room.pl.slice(1).forEach(p=>send(PFX+"r/"+r.rid+"/p/"+p.id,null,true))}else act("bye");leaveLocal();me=store.get("bunker-me");S.scr="home"},
 kick(v){const r=S.room,p=r.pl[v];if(!p||ph())return 1;r.pl.splice(v,1);r.ban.push(p.id);delete sentTo[p.id];seal(R.key,{i:-1,seq:stamp()}).then(e=>send(PFX+"r/"+r.rid+"/p/"+p.id,{e},true,600))},
 rstart(){const r=S.room;if(r.pl.length<MIN_P)return 1;S.names=r.pl.map(p=>p.name);newGame();S.scr="room";r.on=true;startRound()},
 ragain(){S.room.on=false;S.phase="";S.room.ban=[];H=[]},
