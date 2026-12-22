@@ -2,429 +2,427 @@
 const L=s=>s.trim().split("\n").map(x=>x.trim());
 const CAT=["Kasb","Gen","Sog'liq","Hobbi","Yuk","Fakt","Maxsus"];
 
-const KASB=L(`Ginekolog, 20 yillik staj, hech narsadan hayron qolmaydi
-Seksolog, o'zi 6 yildan beri yolg'iz
-Diktator, xalqi quvib yuborgan
-Qul, xo'jayini qochib ketgan, endi yangisini qidiryapti
-Urolog, qo'li doim sovuq
-Proktolog, hazillari ham o'sha yerdan
-Striptizchi, pensiyaga chiqqan
-Kattalar kinosida yorug'lik ustasi
-Yollanma qotil, faqat dushanbadan jumagacha ishlaydi
-Go'rkov, hammangizga ko'zi bilan o'lchov olib bo'lgan
-Narkobaron, "bu shunchaki un" deydi
-Sekta rahbari, 14 ta muxlisi bor
-Folbin, falokatni ko'rmay qolgan
-Ayg'oqchi, qaysi davlatniki ekanini o'zi ham unutgan
-Bank o'g'risi, uch marta qo'lga tushgan
-Jallod, ishsiz qolganidan ruhiy tushkunlikda
-Qirol, taxti yo'q, talabi ko'p
-Kosmik qaroqchi
-O'lik yuvuvchi, juda ko'p gapiradi
-Qalbaki pul yasovchi
-Sperma banki menejeri, kaliti yonida
-Prezervativ sinovchisi, 3 ta farzandi bor
-Onlayn kazino reklamachisi, hamma undan nafratlanadi
-Kripto guru, hozir onasining uyida yashaydi
-Motivatsion spiker, o'zi antidepressantda
-Tamada, mikrofonni bermaydi
-Taksichi, siyosatni hammadan yaxshi biladi
-YPX xodimi, bunkerda ham jarima yozadi
-Soliqchi, konservangizdan 12% oladi
-Deputat, 5 yilda bir marta gapirgan
-Kelinlar maktabi direktori, 4 marta ajrashgan
-Sovchi, sizga ham birovni topib qo'ygan
-Vrach-narkolog, bemorlaridan ko'p ichadi
-Psixiatr, diplomini bemori chizib bergan
-Patologoanatom, tirik odam bilan gaplasha olmaydi
-Tatuirovkachi, imlosi yomon
-Qassob, pichog'ini bermaydi
-Somsapaz, ichida nima borligini aytmaydi
-Jarroh, qo'li qaltiraydi
-Harbiy oshpaz, 200 kishini zaharlagan
-Santexnik, qayerdaligini hech kim bilmaydi, ertaga keladi
-Elektrik, 9 marta tok urgan
-Atom stansiyasi operatori, "men tegmagandim" deydi
-Virusolog, probirkani tushirib yuborgan
-Dehqon, yettita so'tik yerni urushib olgan
-Agronom, faqat bitta o'simlikni yaxshi biladi
-Kiberjinoyatchi, hammangizning yozishmangizni o'qigan
-Montajchi, 4 kundan beri uxlamagan
-Tiktoker, falokatni jonli efirda ko'rsatgan
-Payvandchi, ko'zoynaksiz ishlaydi
-Maktab zavuchi, hammani qatorga tizadi
-Professional kelishuvchi, garovga olinganlarni almashtirib yuborgan
-Eskortchi, narxini so'ramang
-Sutenyor, hammangizga ish topib beradi
-Seks-shop sotuvchisi, namunalari yonida
-Mafiya boshlig'i, "oila" haqida ko'p gapiradi
-Qiynoq ustasi, stomatologiya diplomi bilan
-Odam savdogari, sizni ham tarozida tortdi
-Plastik jarroh, o'z yuzida mashq qilgan
-Sobiq prezident, 40 yil o'tirgan
-Terrorchilar bilan ishlaydigan psixolog, ular yig'lab chiqadi
-Jodugar, litsenziyasi bor
-Tuxum donori, professional
-Kanalizatsiya g'avvosi
-Hojatxona nazoratchisi, chekni so'raydi
-Qo'g'irchoq teatri aktyori, qo'li hali ham ichida
-Internet-troll, soatiga 200 ta haqorat
-Baxt murabbiyi, uch marta bankrot
-Odam to'pdan otiladigan sirk artisti
-Yuk tashuvchi, hammani ko'tara oladi, ma'nan yo'q
-Qiz do'st ijaraga beruvchi agentlik direktori
-Qamoqxona nazoratchisi, kalitlarni sog'inadi
-Akula murabbiyi, 7 ta barmog'i qolgan
-Ruhlar bilan gaplashuvchi, ruhlar javob bermaydi
-Biolog, faqat suvaraklarning juftlashishini o'rgangan
-Qorovul, 20 yildan beri uxlaydi`);
+const KASB=L(`Ginekolog
+Seksolog
+Urolog
+Proktolog
+Venerolog
+Psixiatr
+Psixolog
+Narkolog
+Jarroh
+Stomatolog
+Veterinar
+Hamshira
+Patologoanatom
+Diktator
+Qul
+Prezident
+Deputat
+Qirol
+Shpion
+Yollanma qotil
+Jallod
+Mafiya boshlig'i
+Narkobaron
+Sutenyor
+Eskortchi
+Striptizyor
+Porno aktyor
+Seks-shop sotuvchisi
+Bank o'g'risi
+Firibgar
+Kontrabandachi
+Kollektor
+Qaroqchi
+Qamoqxona nazoratchisi
+Go'rkov
+Sekta rahbari
+Folbin
+Sovchi
+Tamada
+Masxaraboz
+Bloger
+Tiktoker
+Model
+Aktyor
+Qo'shiqchi
+Raqqosa
+Jurnalist
+Montajchi
+Massajchi
+Tatu ustasi
+Sartarosh
+Kosmetolog
+Qassob
+Oshpaz
+Barmen
+Ofitsiant
+Taksist
+Hammol
+Santexnik
+Elektrik
+Payvandchi
+Quruvchi
+Farrosh
+Qorovul
+Fermer
+Agronom
+Cho'pon
+Ovchi
+Politsiyachi
+YPX xodimi
+Soliqchi
+Advokat
+Sudya
+Harbiy
+Snayper
+Sapyor
+Uchuvchi
+Kosmonavt
+Dasturchi
+Xaker
+Virusolog
+Kimyogar
+O'qituvchi
+Maktab direktori`);
 
 // label | yoshi (bo'lmasa tasodifiy, 18 dan katta)
-const GEN=L(`Gey, sobiq eri ham shu xonada bo'lishi mumkin
-Trans ayol, armiyada snayper bo'lgan
-Trans erkak, soqoli hammanikidan zo'r
-Lesbiyanka, traktorni qismlarga ajratib yig'adi
-Biseksual, bunkerda tanlovi eng ko'p odam
-Aseksual, bu yerda yagona tinch odam
-Gumanoid, odamga 87% o'xshaydi|ishlab chiqarilganiga 3 yil
-Gumanoid, batareykasi ko'rinmas joyida|ishlab chiqarilganiga 11 oy
-O'zga sayyoralik, odam terisini noto'g'ri kiygan|412 yosh
-Klon, asl nusxasi tashqarida qolgan|2 haftalik
-Vampir, konservani yemaydi|640 yosh
-Yarim odam, yarim ot, pastki qismi ot|29 yosh
-Mutant, uchinchi ko'kragi bor
-Mutant, dumi bor va uni yashirmaydi
-Bo'ri-odam, oyda bir marta juda qo'pol
-Germafrodit, ikki navbatda ham dush oladi
-Kiborg, qo'lining o'rnida ochqich
-Neandertal, muzdan chiqqan, eng odoblisi|40 000 yosh
-Zombi, hali yangi, hidi bilinmaydi
-Suv parisi, vannani band qilgan|210 yosh
-Jin, chiroqdan haydalgan|1001 yosh
-Golem, loydan, yomg'irdan qo'rqadi|77 yosh
-Vaqt sayyohi, o'zining bobosi|33 yosh
-Erkak, alfa, buni har 5 daqiqada aytadi
-Erkak, 40 yoshgacha onasi kiyintirgan
-Erkak, tuki ko'p, gilam deb o'ylashgan
-Erkak, bo'yi 150, o'zini 180 deydi
-Erkak, 9 ta sobiq xotini bor
-Erkak, bo'ydoq, hali hech kim bilan gaplashmagan
-Erkak, oddiy, shubhali darajada oddiy
-Erkak, uch oydan beri dush olmagan
-Erkak, o'zini mushuk deb hisoblaydi
-Ayol, femme fatale, 3 ta eri sirli o'lgan
-Ayol, erkaklarni armrestlingda yengadi
-Ayol, 7 oylik homilador, otasi noma'lum
-Ayol, kuyovini almashtirish odati bor
-Ayol, qaynona, tug'ma
-Ayol, sobiqlarini kuzatib boradi
-Ayol, oddiy, shubhali darajada oddiy
-Ayol, jodugar, supurgisi garovda
-Ayol, bir o'tirishda 40 ta manti yeydi
-Ayol, hech kimga ishonmaydi, to'g'ri qiladi
-Egizaklar, bitta tanada, bir-birini yomon ko'radi
-Kimligi noma'lum, savol bersangiz yig'laydi
-Panseksual, qozonga ham mehr bilan qaraydi
-Drag-qirolicha, tojini yechmaydi
-Nobinar odam, navbatda ham ikkala tomonda turadi
-Gumanoid, erotik modeldan harbiyga qayta dasturlangan|ishlab chiqarilganiga 3 yil
-O'zga sayyoralik, ko'payish uchun kelgan|90 yosh
-Suqqub, uyqungizda keladi|900 yosh
-Farishta, ichkilik uchun haydalgan|3000 yosh
-Mumiya, bint tugayapti|4000 yosh
-Kentavr emas, shunchaki juda katta oyoqli
-Yarim odam, yarim suvarak, oilasi tashqarida
-Probirkada o'stirilgan, onasi laboratoriya
-Erkak, macho, o'rgimchakdan qochadi
-Erkak, qaynonasidan qochib yashaydi
-Ayol, sobiq rohiba, endi hammasini sinab ko'ryapti
-Ayol, bir vaqtda 6 kishi bilan yozishadi`);
+const GEN=L(`Gey
+Lesbiyanka
+Biseksual
+Aseksual
+Panseksual
+Trans ayol
+Trans erkak
+Nobinar
+Germafrodit
+Transvestit
+Drag-qirolicha
+Gumanoid
+Kiborg
+Robot
+Klon
+Mutant
+O'zga sayyoralik
+Vampir
+Zombi
+Bo'ri odam
+Suv parisi
+Jin
+Shayton
+Farishta
+Mumiya
+Neandertal
+Kentavr
+Arvoh
+Gnom
+Erkak
+Erkak, bo'ydoq
+Erkak, uylangan
+Erkak, ajrashgan
+Erkak, 4 xotinli
+Erkak, bokira
+Erkak, bepusht
+Erkak, xotinboz
+Erkak, kal
+Erkak, semiz
+Erkak, pakana
+Erkak, jun bosgan
+Erkak, onasining erkasi
+Ayol
+Ayol, turmush qurmagan
+Ayol, turmushga chiqqan
+Ayol, ajrashgan
+Ayol, beva
+Ayol, homilador
+Ayol, bepusht
+Ayol, bokira
+Ayol, feministka
+Ayol, soqolli
+Ayol, semiz
+Ayol, qaynona`);
 
-const SOG=L(`Mutlaqo sog'lom, zerikarli
-Surunkali ich ketish
-Surunkali qabziyat, 9-kun
-Bavosil, o'tira olmaydi
-Gaz to'planishi, ovozsiz va o'ldiradigan
-Impotensiya, hamma biladi
-Nimfomaniya, hozircha o'zini tutyapti
-So'zak, "hojatxonadan yuqdi" deydi
-Qov biti, saxiylik bilan ulashadi
-Uyqusida yuradi va begona ko'rpaga kiradi
-Uyqusida barcha sirlarini aytadi
-Xurragi 94 detsibel
-Oyog'ining hidi kimyoviy qurol darajasida
-Og'zidan hid keladi, unga hech kim aytmagan
-Alkogolizm, 3 soatdan beri ichmaydi
-Barcha kiyimga allergiya, yalang'och yuradi
-Odamlarga allergiya
-Turetta: eng noqulay paytda ovoz chiqaradi
-Shizofreniya, ichidagi 4 kishi ham joy so'rayapti
-O'zini o'lgan deb hisoblaydi
-Kleptomaniya, soatingizni tekshiring
-Piromaniya, gugurti bor
-Klaustrofobiya, bunker uchun ajoyib tanlov
-Xotira 10 daqiqaga yetadi
-Bitta buyragi bor, ikkinchisi telefonga ketgan
-Ko'zining biri shisha, choyga solib qo'yadi
-Yog'och oyoq, ichi bo'sh, nimadir yashirgan
-Erta to'kiladigan hamma narsa: soch, tish, sabr
-Virus tashuvchisi, qaysi virus ekani noma'lum
-Ko'kragida implant, bittasi yorilgan
-Miyasida o'q bor, xalaqit bermaydi
-Diabet, lekin tortni yashirib yeydi
-Astma, zinadan keyin 20 daqiqa jim
-Siydik tuta olmaydi, kulsa bo'ldi
-Doim och, kechasi odamlarga boshqacha qaraydi
-Temir immunitet, tushgan ovqatni ham yeydi
-Karaxtlik: og'riqni sezmaydi, uyatni ham
-Rangni ajratmaydi, qizil tugmani ko'k deydi
-Yuragi 3 marta to'xtagan, odatlanib qolgan
-Sochi yo'q, parigi yelimlangan
-Prostatit, har 10 daqiqada "bir daqiqaga"
-Vagon-vagon terlaydi, devor ham nam
-Hiqichoq, 4 yildan beri
-Ko'z tik, hamma ko'z qisyapti deb o'ylaydi
-Hirsutizm, orqasida ham soch turmagi bor
-Uchinchi ko'zi bor, u yomon ko'radi
-Radiatsiyadan yarqiraydi, chiroq kerak emas
-Oyoq zamburug'i, u bilan gaplashadi
-Qurt tashuvchi, ularga ism qo'ygan
-Ko'ngil aynishi, odam ko'rsa boshlanadi
-Vaqtinchalik ko'rlik, faqat idish yuvish paytida
-Doimiy erektsiya, 11-kun, shifokor kutyapti
-Orgazmdan keyin hushidan ketadi
-Teri tashlaydi, ilonga o'xshab
-Yolg'on gapirsa burni qonaydi
-Bitta jag'i temir, konservani ochadi
-Tishi yo'q, faqat so'radi`);
+const SOG=L(`Sog'lom
+Ich ketishi
+Qabziyat
+Gemorroy
+Impotensiya
+Nimfomaniya
+Prostatit
+Gonoreya
+Sifilis
+Qov biti
+Bepushtlik
+Siydik tuta olmaslik
+Gaz ko'pligi
+Alkogolizm
+Giyohvandlik
+Kashandalik
+Shizofreniya
+Paranoya
+Depressiya
+Kleptomaniya
+Piromaniya
+Klaustrofobiya
+Turett sindromi
+Lunatizm
+Uyqusizlik
+Xurrak
+Amneziya
+Epilepsiya
+Astma
+Diabet
+Allergiya
+Gipertoniya
+Yurak xastaligi
+Bitta buyrak
+Bitta ko'z
+Bitta qo'l
+Yog'och oyoq
+Tish yo'q
+Kallik
+Karlik
+Ko'rlik
+Soqovlik
+Duduqlanish
+Daltonizm
+Semizlik
+Anoreksiya
+Qutirish
+O'lat
+Gepatit
+Sil
+Gijja
+Oyoq zamburug'i
+Oyoq hidi
+Og'iz hidi
+Silikon ko'krak
+Uchinchi ko'krak`);
 
-const HOB=L(`Begonalarning ichki kiyimini yig'ish
-BDSM, arqon bilan ishlashni biladi
-Tantrik yoga, sherik qidiryapti
-Nudizm, qishda ham
-Odam ovlash, "faqat nazariy" deydi
-Sobiqlariga kechasi yozish
-Boshqalarning kundaligini o'qish
-Qo'shnini durbinda kuzatish
-Uyda samogon haydash
-Qo'ziqorin terish, qaysi biri ekanini aytmaydi
-Kattalar uchun hikoyalar yozish, qahramonlari sizsiz
-Zaharli ilonlar boqish
-Qabristonda sayr qilish
-Pichoq otish, har doim ham tegmaydi
-Poker, yutqazsa yechinadi
-Mushtlashish, avval uradi, keyin so'raydi
-Fitna uyushtirish
-Janjalni videoga olish
-Jodu qilish, sochingizdan bir tola kerak
-Karaoke, soat 3 da
-Odamlarga laqab qo'yish
-Tishlarini yig'ish, o'zinikini emas
-Vudu qo'g'irchoq tikish
-Erotik massaj, sertifikati yo'q
-Portlovchi modda yasash
+const HOB=L(`BDSM
+Nudizm
+Porno ko'rish
+Erotik massaj
+Striptiz raqsi
+Orgiya tashkil qilish
+Ichki kiyim yig'ish
+Qo'shnilarni kuzatish
+Sobig'iga yozish
+G'iybat
+Pikap
+Tinder
+Qimor
+Poker
+Aroq haydash
+Ichkilik
+Kalyan
+Nasha ekish
+Mushtlashish
+Boks
+Karate
+Yoga
+Fitnes
+Futbol
+Shaxmat
+Ovchilik
+Baliq ovi
+Qurol yig'ish
+Pichoq otish
+Bomba yasash
 Qulf ochish
-Tuzlama qilish, har narsani tuzlaydi
-Omon qolish videolarini ko'rish, divandan turmasdan
-Ovchilik, hozircha faqat pashsha
-Shaxmat, yutqazsa taxtani uradi
-Bog'dorchilik, bitta o'simlik, maxsus chiroqda
-Pishiriq, retseptida "sir" degan masalliq bor
-Quroq tikish, matolari shubhali
-Futbol ko'rish, televizorga baqirib
-Elektronika tuzatish, 2 ta detal ortib qoladi
-Dorivor o'tlar, avval boshqalarda sinaydi
-Ko'p kishilik "kechalar" tashkil qilish
-Oyoq suratlarini yig'ish va sotish
-Yalang'och bog'dorchilik
-O'liklarni tikib, tulum yasash
-Ruh chaqirish, ular hojatxonada chiqadi
-Tarozida odam tortish, sababini aytmaydi
-O'z siydigi bilan davolanish
-Sobiqlarining ismini tatuirovka qilish, joy qolmadi
-Kattalar uchun multfilm chizish
-Begonalar to'yiga borib osh yeyish
-Suvaraklarni poygaga qo'yish
-Yolg'on guvohlik berish
-Fitnes, faqat ko'zgu oldida
-Eshikni tinglash
-Qilich bilan raqs, xona kichik
-Arqonda yurish, mast holda
-Barmoq bilan ovqatni sinash, sizning likopchangizda
-Hayvonlarni o'z tilida chaqirish, ba'zan kelishadi
-Mashina o'g'irlash, qaytarib qo'yadi
-Tinchlantiruvchi quchoqlash, 40 daqiqadan`);
+O'g'irlik
+Mashina o'g'irlash
+Xakerlik
+Sehrgarlik
+Vudu
+Ruh chaqirish
+Astrologiya
+Taro
+Qabriston kezish
+Tish yig'ish
+Ilon boqish
+Qo'ziqorin terish
+Bog'dorchilik
+Ovqat pishirish
+Tikuvchilik
+To'qish
+Karaoke
+Rep o'qish
+Gitara
+Tiktok suratga olish
+Selfi
+Kompyuter o'yinlari
+Anime
+Kosplay
+Uxlash`);
 
-const YUK=L(`Bir quti prezervativ, 500 dona, muddati kecha tugagan
-Rezina qo'g'irchoq, ismi Gulnora
-Vibrator va 40 ta batareyka
-Qo'l kishani, kaliti yo'q
-Charm kostyum va qamchi
-Viagra, 200 dona
-Sobiqning kuli solingan ko'za
-Kesilgan barmoq, kimniki ekani noma'lum
-10 litr samogon
-Spirt va bitta bodring
-Bir kilo oq kukun, "bu un"
-Bir qop haqiqiy un, hech kim ishonmaydi
-Bir quti granata, bittasining halqasi yo'q
-Avtomat, o'qi bitta
-Xanjar, qoni qurimagan
-Tobut, ichida uxlash qulay
-O'lik qo'shni, "sovuqda tursa buzilmaydi"
-Tirik echki, ismi Madina, rashkchi
-3 ta tovuq va juda charchagan xo'roz
-So'yilgan qo'y, issiqda 2 kun turgan
-Qaynonasi, chamadonda
-Diktatorning oltin unitazi
-Bir chamadon pul, hojatxonada asqotadi
-Oxirgi rulon hojat qog'ozi
-Kattalar jurnali, 1998-yil, sahifalari yopishgan
-Hammaning yalang'och suratlari bor fleshka
-Kir ichki kiyim, 14 dona
-Tibbiy klizma, ishlatilgan
-Antibiotiklar, etiketkasi yulingan
-Jarrohlik asboblari, zanglagan
-Radiatsiya o'lchagich, to'xtamay chiyillayapti
-Bitta protivogaz, hammaga yetmaydi
-Quyosh paneli, yer ostida juda foydali
-Generator, benzinsiz
-Suv filtri, siydikni ham filtrlaydi
-50 kg guruch, ichida qo'ng'izlar
-200 ta konserva, etiketkasi yo'q, ba'zisi it uchun
-Qozon, kapgir va bir quti ziravor, go'shti yo'q
-Urug'lar to'plami, 1 tasi qonuniy
-Yadro chamadonchasi, paroli 1234
-Bunkerning zaxira kaliti, narxi kelishiladi
-Karaoke kolonka, o'chirib bo'lmaydi
-"Odam go'shtidan 100 taom" kitobi
-Bo'sh chamadon, shoshib sevgilisini unutgan
-Shishirma basseyn va 3 litr moy
-Lateks niqob, zanjirli
-Bir quti sirli tabletka, ko'k va qizil
-Kesilgan bosh, muzlatgich sumkada, "do'stim"
-Skelet, kostyum kiydirilgan
-Zaharli ilon, sumkadan chiqib ketgan
-Lazerli epilyator, kuchi haddan ortiq
-40 kg pampers, kattalar uchun
-Hammangizning qarz tilxatlari
-Elektr stul, yig'ma
-Muzlatilgan sperma, kimniki ekani yozilmagan
-Tuya, eshikdan sig'magan yarmi tashqarida
-Kir yuvish mashinasi, ichida kimdir bor
-Diktatorning kundaligi, 18+
-Sun'iy nafas apparati, hozircha pufak shishiradi`);
+const YUK=L(`Prezervativ
+Viagra
+Vibrator
+Rezina qo'g'irchoq
+Naruchnik
+Qamchi
+Porno jurnal
+Homiladorlik testi
+Klizma
+Tuvak
+Tualet qog'ozi
+Eski trusik
+Pampers
+Aroq
+Spirt
+Sigaret
+Nasha
+Kokain
+Avtomat
+To'pponcha
+Granata
+Dinamit
+Pichoq
+Bolta
+Qilich
+Elektroshoker
+Tobut
+Murda
+Kesilgan barmoq
+Skelet
+Echki
+Tovuq
+It
+Ilon
+Qaynona
+Bir chamadon pul
+Oltin
+Yadro tugmasi
+Dori qutisi
+Antibiotik
+Jarrohlik asboblari
+Protivogaz
+Dozimetr
+Generator
+Quyosh paneli
+Suv filtri
+Ratsiya
+Fonar
+Asboblar qutisi
+Bir qop guruch
+Bir quti konserva
+Bir qop no'xat
+Urug'lar
+Qozon
+Karaoke kolonka
+Noutbuk
+Bo'sh chamadon`);
 
-const FAKT=L(`Odam go'shtini tatib ko'rgan, "tovuqqa o'xshaydi"
-Falokatga aynan o'zi sababchi, tugmani bosgan
-Shu xonadagilardan biri bilan yotgan
-Shu xonadagi hammadan qarzi bor
-Shu xonadagilardan birining haqiqiy otasi
-Oldingi bunkerdagilarning hammasi g'alati o'lgan
-Qamoqda 12 yil o'tirgan, oshxonada zo'r obro'si bor
-Uch kishini o'ldirgan, ikkitasi tasodifan
+const FAKT=L(`Odam o'ldirgan
+Odam go'shti yegan
+Qamoqda o'tirgan
+Qidiruvda
+Qamoqdan qochgan
+Jinnixonadan qochgan
+Bank o'margan
+Hammadan qarzi bor
+Sobiq josus
+Sobiq prostitutka
+Pornoga tushgan
+Intim videosi tarqalgan
+Hali ham bokira
+Jinsini o'zgartirgan
+10 marta ajrashgan
+Erini zaharlagan
+Xotinini almashgan
+Eng yaqin do'stini sotgan
+Do'stining sevgilisi bilan yotgan
+To'yidan qochgan
+Yashirin bolasi bor
+Diktatorning farzandi
+Asrab olingan
+Klonlangan
 O'z o'limini soxtalashtirgan
-7 ta oilasi bor, hech biri boshqasini bilmaydi
-O'z to'yidan qochib ketgan, to'ydan emas, bunkerga
-Haligacha bokira, buni sir saqlaydi, endi yo'q
-Bir kechada 5 kishi bilan, isboti bor
-Kattalar kinosida bosh rol o'ynagan, 1 ta tomosha
-Doim yolg'on gapiradi, bu ham yolg'on
-Uyatsiz videosi internetga tarqalgan, 2 million ko'rilgan
-Dush tagida siydi, buni mag'rur aytadi
-Qo'lini hech qachon yuvmaydi
-Hojatxonadan keyin suv tushirmaydi
-Kechasi hammaning ovqatini yeydi va kalamushga ag'daradi
-Har kuni soat 5 da to'liq yalang'och mashq qiladi
-Hammaning oldida yechinadi, so'rashmasa ham
-Sobiq ayg'oqchi, hozir ham yozib olyapti
-Lotereya yutgan, hammasini bir kechada sarflagan
-Kosmosga uchgan va u yerda qayt qilgan
-Bitta tugmani bosib, butun shahar chirog'ini o'chirgan
-Organ savdosi bilan shug'ullangan, sizni ham baholadi
-Yirtqich hayvon bilan bir hafta g'orda yashagan, turmush qurgan deyishadi
-Dafn marosimida latifa aytib, haydalgan
-Birinchi yordam kursini tugatgan, amaliyotda hamma o'lgan
-Bunker loyihasini chizgan, bitta xatosini eslay olmayapti
-Suvsiz 6 kun yashagan, nima ichganini aytmaydi
-Yer ostida yo'lni hidlab topadi
-To'yda kelinni adashtirib, boshqasini olib ketgan
-Sudda o'zini o'zi himoya qilib, ko'proq jazo olgan
-Sardobaga tushib ketgan, chiqqisi kelmagan
-Bir marta odamni qutqargan, keyin afsuslangan
-O'z dafnida qatnashgan, ovqat yoqmagan
-Diktatorning noqonuniy farzandi
-Telefonida hammangiz haqingizda fayl bor
-Har bir janjalda birinchi yig'laydi
-5 tilda so'kina oladi, gaplasha olmaydi
-Zilzilada 3 kishini qutqargan, bittasi sobig'i edi
-Kechasi kimdir bilan gaplashadi, xonada hech kim yo'q
-Sizlardan birining qaynonasi bilan ishqiy aloqada bo'lgan
-Kasalxonadan yalang'och qochgan, kiyimi hali o'sha yerda
-Bir kunda 3 marta turmush qurgan
-Bunkerga pora berib kirgan, qolganlardan ikki baravar arzon
-Qidiruvda, mukofoti katta
-O'z buyragini yutqazib, qaytarib yutgan
-Do'stini yegan, "u rozi edi"
-Yolg'onchi detektorini yig'latgan
-Butun qishlog'i undan qochib ketgan
-20 yil boshqa odamning ismi bilan yashagan
-Ayiq bilan kurashib, unashtirilgan
-Har oqshom kimligini unutadi va qayta tanishadi
-Kechasi sizlarni sanaydi va xo'rsinadi
-Yopiq jamiyatda "mehmon" emas, "taom" bo'lgan`);
+Klinik o'limdan qaytgan
+O'zga sayyoraliklar o'g'irlagan
+Kosmosda bo'lgan
+Urushda qatnashgan
+Sekta a'zosi
+Shaytonga sig'inadi
+Arvoh ko'radi
+Kelajakni ko'radi
+Buyragini sotgan
+Organ savdosi bilan shug'ullangan
+Soxta diplom
+Soxta pasport
+Doim yolg'on gapiradi
+Sir saqlay olmaydi
+Hammani yomon ko'radi
+Odamlardan qo'rqadi
+Qorong'idan qo'rqadi
+Qondan qo'rqadi
+Dushda siyadi
+Qo'lini yuvmaydi
+Bir oy yuvinmagan
+Uxlaganda gapiradi
+Yalang'och uxlaydi
+Kechasi ovqat o'g'irlaydi
+Vegan
+Lotereya yutgan
+Millioner
+Uysiz yashagan
+Bunkerni o'zi qurgan
+Bunkerga pora berib kirgan
+Birinchi yordamni biladi
+5 ta til biladi`);
 
-const MAX=L(`Shantaj. Ovozingiz bitta ovoz berishda 2 ta hisoblanadi.
-Teri qalin. Bitta ovoz berishda sizga qarshi ovozlar hisoblanmaydi.
-Sevgilim, tegmanglar. Boshqa bir o'yinchini bitta ovoz berishda himoya qiling.
-Og'zini yop. Tanlagan o'yinchingiz bitta ovoz berishda ovoz bera olmaydi.
-Saylov soxta edi. Natijani bekor qiling, hamma qaytadan ovoz beradi.
-Yechin! Tanlagan o'yinchingiz siz aytgan kartani hoziroq ochadi.
-Tibbiy mo'jiza. Sog'liq kartangizni yangisiga almashtiring.
-Kontrabanda. Yuk kartangizni yangisiga almashtiring.
-Yangi fetish. Hobbi kartangizni yangisiga almashtiring.
-Chamadonini o'g'irladim. Birovning ochiq yuk kartasini yangisiga almashtiring.
-Yuqtirdim. Birovning ochiq sog'liq kartasini yangisiga almashtiring.
-Bu men emasdim. Fakt kartangizni yangisiga almashtiring.
-Soxta diplom. Kasb kartangizni yangisiga almashtiring.
-Plastik operatsiya. Gen kartangizni yangisiga almashtiring.
-Laboratoriya xatosi. Birovning ochiq gen kartasini yangisiga almashtiring.
-Pora. Sizga qarshi berilgan ovozlardan 2 tasini olib tashlang.
-G'iybat. Tanlagan o'yinchingizga qarshi 1 ta ovoz qo'shing.
-Orgiya. Hamma hoziroq hobbi kartasini ochadi.
-Tintuv. Hamma hoziroq yuk kartasini ochadi.
-Haqiqat zardobi. Birov sizning bitta savolingizga rost javob beradi, hayotdan.
-Qulim bo'l. Tanlagan o'yinchingiz keyingi ovozda siz aytgan odamga ovoz beradi.
-Mast. Keyingi muhokamada tanlagan o'yinchingiz faqat baqirib gapiradi.
-Diktatura. 1 daqiqa faqat siz gapirasiz, qolganlar jim.
-Birga o'lamiz. Sizni chiqarishsa, tanlagan o'yinchingiz qarshisiga keyingi ovozda 1 ta ovoz qo'shiladi.
-Ko'chirish. Bir o'yinchiga berilgan 1 ta ovozni boshqa o'yinchiga o'tkazing.
-Ikkiyuzlama. Bitta ovozingizni e'lon qilingandan keyin o'zgartirasiz.
-Rentgen. Tanlagan o'yinchingiz sog'liq kartasini hoziroq ochadi.
-DNK testi. Tanlagan o'yinchingiz gen kartasini hoziroq ochadi.
-Bojxona. Tanlagan o'yinchingiz yuk kartasini hoziroq ochadi.
-Kompromat. Tanlagan o'yinchingiz fakt kartasini hoziroq ochadi.
-Mehnat daftarchasi. Tanlagan o'yinchingizning kasb kartasini yangisiga almashtiring.
-Fosh qilish. Tanlagan o'yinchingizning ochiq fakt kartasini yangisiga almashtiring.
-Yomon ta'sir. Tanlagan o'yinchingizning ochiq hobbi kartasini yangisiga almashtiring.
-Ommaviy tekshiruv. Hamma hoziroq sog'liq kartasini ochadi.
-Tan olish kechasi. Hamma hoziroq fakt kartasini ochadi.
-Genetik nazorat. Hamma hoziroq gen kartasini ochadi.
-Sevgi uchburchagi. Ikki o'yinchini tanlang: ular bir-biriga ovoz bera olmaydi.
-Garov. Sizni chiqarishsa, bitta bunker jihozini o'zingiz bilan olib ketasiz.
-Oxirgi so'z. Ovozdan oldin 1 daqiqa himoya nutqi, hech kim gapingizni bo'lmaydi.
-Advokat. Tanlagan o'yinchingiz siz uchun 30 soniya himoya nutqi so'zlaydi.
-Qo'shiq. Tanlagan o'yinchingiz o'zini qo'shiq aytib himoya qiladi.
-Kompliment. Hamma navbat bilan sizni bittadan maqtaydi.
-Telefonni ko'rsat. Tanlagan o'yinchingiz oxirgi yuborgan smaylini ko'rsatadi.
-O'n soniya. Tanlagan o'yinchingiz sizning ko'zingizga 10 soniya kulmasdan qaraydi, kulsa 1 ta ovoz oladi.
-Haq to'lang. Sizga qarshi ovoz berganlar bittadan o'tirib-turadi.
-Tarjimon. Bitta muhokamada tanlagan o'yinchingizning gapini siz "tarjima" qilasiz.
-Qarindoshim. Tanlagan o'yinchingiz endi amakivachchangiz, bitta ovozda sizga qarshi bera olmaydi.
-Ochiq ovoz. Keyingi ovoz berishda hamma kimga ovoz berganini aytadi.
-Soqov. Keyingi muhokamada siz faqat imo-ishora qilasiz, lekin 1 ta ovozdan himoyalanasiz.
-Qur'a. Ikki o'yinchini tanlang, tosh-qaychi-qog'ozda yutqazgani 1 ta ovoz oladi.
-Soyabon. Bitta muhokamada sizni hech kim tanqid qila olmaydi.`);
+const MAX=L(`Bitta ovoz berishda ovozingiz 2 taga sanaladi.
+Bitta ovoz berishda sizga qarshi ovozlar sanalmaydi.
+Bitta ovoz berishda boshqa o'yinchini himoya qiling.
+Tanlagan o'yinchingiz bir marta ovoz bermaydi.
+Ovoz berish natijasini bekor qiling, hamma qayta ovoz beradi.
+Sizga qarshi 2 ta ovozni olib tashlang.
+Tanlagan o'yinchingizga 1 ta ovoz qo'shing.
+Tanlagan o'yinchingizga 2 ta ovoz qo'shing.
+Bitta ovozni boshqa o'yinchiga o'tkazing.
+Bergan ovozingizni bir marta o'zgartiring.
+Keyingi ovoz berish ochiq bo'ladi.
+Tanlagan o'yinchingiz bir marta siz aytgan odamga ovoz beradi.
+Tanlagan o'yinchingiz bir marta sizga qarshi ovoz bera olmaydi.
+Ikki o'yinchi bir marta bir-biriga ovoz bera olmaydi.
+Sizni chiqarishsa, tanlagan o'yinchingiz 1 ta ovoz oladi.
+Kasb kartangizni almashtiring.
+Gen kartangizni almashtiring.
+Sog'liq kartangizni almashtiring.
+Hobbi kartangizni almashtiring.
+Yuk kartangizni almashtiring.
+Fakt kartangizni almashtiring.
+Boshqa o'yinchining kasb kartasini almashtiring.
+Boshqa o'yinchining gen kartasini almashtiring.
+Boshqa o'yinchining sog'liq kartasini almashtiring.
+Boshqa o'yinchining hobbi kartasini almashtiring.
+Boshqa o'yinchining yuk kartasini almashtiring.
+Boshqa o'yinchining fakt kartasini almashtiring.
+Tanlagan o'yinchingiz kasb kartasini ochadi.
+Tanlagan o'yinchingiz gen kartasini ochadi.
+Tanlagan o'yinchingiz sog'liq kartasini ochadi.
+Tanlagan o'yinchingiz hobbi kartasini ochadi.
+Tanlagan o'yinchingiz yuk kartasini ochadi.
+Tanlagan o'yinchingiz fakt kartasini ochadi.
+Tanlagan o'yinchingiz siz aytgan kartani ochadi.
+Hamma kasb kartasini ochadi.
+Hamma gen kartasini ochadi.
+Hamma sog'liq kartasini ochadi.
+Hamma hobbi kartasini ochadi.
+Hamma yuk kartasini ochadi.
+Hamma fakt kartasini ochadi.
+Bitta savol bering, o'yinchi rostini aytadi.
+Tanlagan o'yinchingiz bitta bahsda jim turadi.
+Bir daqiqa faqat siz gapirasiz.
+Tanlagan o'yinchingiz sizni 30 soniya himoya qiladi.
+Tanlagan o'yinchingiz o'zini qo'shiq bilan himoya qiladi.
+Hamma sizni bittadan maqtaydi.
+Tanlagan o'yinchingiz bilan tosh-qaychi-qog'oz o'ynang, yutqazgan 1 ta ovoz oladi.
+Tanlagan o'yinchingiz oxirgi yozgan xabarini o'qiydi.
+Tanlagan o'yinchingiz 10 marta o'tirib-turadi.
+Tanlagan o'yinchingiz hammaga choy quyib beradi.`);
 
 const DECK=[KASB,GEN,SOG,HOB,YUK,FAKT,MAX];
 
@@ -443,36 +441,36 @@ const DIS=[
 ["Internet o'ldi","Bir soniyada butun tarmoq yo'qoldi. Birinchi kuni odamlar oilasini tanidi va qo'rqib ketdi. Ikkinchi kuni blogerlar ko'chaga chiqib, o'tkinchilardan layk so'radi. Uchinchi kuni ular layk bermaganlarni yeya boshladi.","2 yil",["Blogerlar qabilasi shahar markazini oldi. Qurbonlikni halqa chiroq ostida qilishadi.","Radio: odamlar yana qog'ozga yozyapti. Imlo xatosidan urush chiqdi.","Kimdir router topdi. Uning atrofida yangi din paydo bo'ldi.","Tarmoq 4 soniyaga tiklandi. Hammangizga bitta reklama keldi."]],
 ["Oy tushib ketdi","Oy pastga qulamadi, u shunchaki pastroqqa tushdi va gapira boshladi. U milliard yil davomida hammaning derazasidan qaragan va endi hammasini ismma-ism aytyapti. Sirlar oshkor bo'lgan shaharlar o'zini o'zi yoqdi. To'lqinlar qolganini yuvdi.","6 yil",["Oy bugun sizning mahallangizga yetdi. Qo'shnilar eshityapti.","Radio: astronavtlar undan kechirim so'radi. U bayroqni qaytarib berdi.","Quyosh ham gapirmoqchi ekan. Hamma tiz cho'kib, jim turishini so'rayapti.","Oy bunker qopqog'iga engashdi va pichirladi: \"Ichkarida bittangiz yolg'on gapiryapti\"."]]];
 
-const BUN=L(`Bitta krovat bor, u yurak shaklida
-Hojatxona bor, eshigi yo'q
-Dush bor, faqat ikki kishilik, suv tejash uchun
-Omborda 4000 ta konserva, hammasi it uchun
-Omborda faqat no'xat, ventilyatsiya buzuq
-Sauna ishlaydi, isitish ishlamaydi
-Qizil tugma bor, yonida "tegma, Akmal" deb yozilgan
-Yopiq xona bor, ichkaridan kimdir taqillatyapti
-Oldingi aholining skeletlari bor, stol atrofida, qo'lida karta
-Kundalik topildi, oxirgi yozuv: "u orangizda"
-Kuzatuv kameralari bor, hojatxonada ham
-Shiftda ko'zgu, sababini hech kim aytmaydi
-Kulrang telefon bor, har kecha soat 3 da jiringlaydi
-Jarrohlik xonasi bor, devorida tirnoq izlari
-Laboratoriya bor, probirkada nimadir suzyapti va qo'l silkiyapti
-Inkubator bor, ko'rsatmasi xitoycha
-Spirt zavodi bor, suv yo'q
-Qurol xonasi bor, ichida faqat suv to'pponchasi
-Kalamushlar bor, ular saylov o'tkazgan
-Generator bor, uni velosiped kabi haydash kerak
-Kutubxona bor, hammasi ajrashish haqida
-Kinozal bor, faqat bitta kassetasi bor, yorlig'i yulingan
-Issiqxona bor, bitta o'simlik, hamma jilmayib yuradi
-Zindon bor, jihozlari yangi
-Havo 6 kishiga mo'ljallangan, sanab chiqing
-Muzlatgich bor, ichida oldingi komendant
-Striptiz ustuni bor, u ham tayanch, olib tashlab bo'lmaydi
-Karaoke bor, o'chirish tugmasi singan
-Ikkinchi chiqish bor, to'g'ri kanalizatsiyaga
-Devorda yozuv: "yettinchisiga ishonmanglar"`);
+const BUN=L(`Bitta krovat
+Eshiksiz hojatxona
+Ikki kishilik dush
+It konservasi
+Bir ombor no'xat
+Sauna
+Basseyn
+Qizil tugma
+Qulflangan xona
+Skeletlar
+Eski kundalik
+Kuzatuv kameralari
+Shiftda oyna
+Eski telefon
+Operatsiya xonasi
+Laboratoriya
+Inkubator
+Aroq zavodi
+Qurolxona
+Kalamushlar
+Velosiped-generator
+Kutubxona
+Kinozal
+Issiqxona
+Zindon
+Muzlatgich
+Striptiz ustuni
+Karaoke xonasi
+Yashirin chiqish
+Sport zali`);
 
 const THR=[
 ["Hojatxona portladi","Uch kun ichida 1 yillik zaxira ishlatilgan. Toshqin yotoqxonaga yetdi. Kim kiradi va nima bilan tozalaydi?"],

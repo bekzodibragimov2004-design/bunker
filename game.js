@@ -7,8 +7,7 @@ const cache={};
 function game(code){
   if(cache[code])return cache[code];
   const n=AB.indexOf(code[0])+4,r=rng([...code].reduce((h,x)=>h*31+AB.indexOf(x)+7|0,11));
-  const g=shuf(GEN,r),m=Math.max(3,Math.ceil(n/2)),fert=shuf(g.slice(0,n).map((_,i)=>i<m),r);
-  const bio=g.map((x,i)=>{const[t,a]=x.split("|"),f=i<n?fert[i]:r()<.5;return{f,t:t+", "+(a||18+Math.floor(r()*r()*62)+" yosh")+". Nasl: "+(f?"bor":"yo'q")}});
+  const bio=shuf(GEN,r).map(t=>({t:t+", "+(18+Math.floor(r()*r()*62))+" yosh"}));
   const d=DECK.map((x,c)=>c===1?bio:shuf(x,r));
   const G0={n,d,di:DIS.indexOf(shuf(DIS,r)[0]),bun:shuf(BUN,r).slice(0,5),thr:shuf(THR,r).slice(0,3),taq:shuf(TAQ,r),hik:HIK.map(h=>[h[0],shuf(h[1],r)[0]]),mix:shuf(Array.from({length:16},(_,i)=>i),r)};
   G0.dis=DIS[G0.di];return cache[code]=G0;
@@ -142,7 +141,7 @@ const evHtml=(e,fresh)=>e?`<div class="ev ${fresh?"new":""}"><h3>Bunkerda holat 
 const bunHtml=(b,x,add)=>`<div class="bk">${b.map((t,i)=>t?i<x?`<span class="brk"><s>${esc(t)}</s> <em>yo'q bo'ldi</em></span>`:`<span>${esc(t)}</span>`:`<span class="q">Yopiq</span>`).join("")}${(add||[]).map(t=>`<span class="add">${esc(t)}</span>`).join("")}</div>`;
 const toVote=c=>{S.votes={};S.phase="vote";S.cand=c;S.tal={};S.k=0;shown=null};
 const eject=(i,lot)=>{slam();S.out.push(i);S.lot=lot;S.phase="out"};
-const sig=c=>{const g=game(c);return[g.dis[0],...g.bun,...g.d.flatMap((d,k)=>d.slice(0,g.n).map(x=>k===1?x.t.split(",").slice(0,2).join():x))]};
+const sig=c=>{const g=game(c);return[g.dis[0],...g.bun,...g.d.flatMap((d,k)=>d.slice(0,g.n).map(x=>k===1?x.t.replace(/, \d+ yosh$/,""):x))]};
 function newCode(n){let old=[];try{old=JSON.parse(localStorage.getItem("bunker-old"))||[]}catch{}const seen=new Set(old.flat());let best,bs=1e9;
  for(let k=0;k<150;k++){const c=mkCode(n),q=sig(c),v=q.filter(x=>seen.has(x)).length+(seen.has(q[0])?20:0);if(v<bs){bs=v;best=c}if(c!==best)delete cache[c]}
  try{localStorage.setItem("bunker-old",JSON.stringify([sig(best),...old].slice(0,3)))}catch{}return best}
